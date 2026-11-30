@@ -38,27 +38,25 @@
     <summary>Instructor controls (hide before projecting)</summary>
     <div class="row">
       <input id="pass" type="password" placeholder="Instructor passcode">
-      <label>Game <select id="game"><option>1</option><option>2</option><option>3</option><option>4</option></select></label>
+      <label>Day <select id="game"><option value="1">Day 1 (Dec 2)</option><option value="2">Day 2 (Dec 4)</option><option value="3">Day 3 (Dec 7)</option></select></label>
       <label>Session code <input id="code" size="8" value="XMAS"></label>
-      <label>Minutes per round <input id="mins" type="number" value="10" min="1" max="30" style="width:70px"></label>
+      <label>Minutes per game <input id="mins" type="number" value="10" min="1" max="30" style="width:70px"></label>
     </div>
     <div class="row">
-      <button data-r="1">Open round 1</button><button data-r="2">Open round 2</button>
-      <button data-r="3">Open round 3</button><button data-r="4">Open round 4</button>
-      <button class="x" id="closeNow">Close round now</button>
+      <button data-r="1">Open game 1</button><button data-r="2">Open game 2</button><button data-r="3">Open game 3</button>
+      <button class="x" id="closeNow">Close game now</button>
       <button id="lobby">Back to lobby</button>
       <button id="csv">Download CSV for Canvas</button>
     </div>
     <div id="msg"></div>
   </details>
 </main>
-<script src="config.js"></script>
-<script src="engine.js"></script>
-<script src="game1.js"></script>
-<script src="game2.js"></script>
-<script src="game3.js"></script>
-<script src="game4.js"></script>
-<script src="api.js"></script>
+<script src="config.js?v=3"></script>
+<script src="engine.js?v=3"></script>
+<script src="day1.js?v=3"></script>
+<script src="day2.js?v=3"></script>
+<script src="day3.js?v=3"></script>
+<script src="api.js?v=3"></script>
 <script src="qrcode.js"></script>
 <script>
 const $ = id => document.getElementById(id);
@@ -66,9 +64,9 @@ const money = n => 'H$' + Math.round(n).toLocaleString('en-US');
 
 // If some files on the website are older than others, say so instead of failing silently.
 const ready = typeof Engine !== 'undefined' && typeof Engine.cumulative === 'function' && typeof API !== 'undefined' && typeof API.mine === 'function' &&
-              typeof GAMES !== 'undefined' && [1, 2, 3, 4].every(g => GAMES[g]);
+              typeof GAMES !== 'undefined' && [1, 2, 3].every(g => GAMES[g]);
 function fatal() {
-  document.body.innerHTML = '<div style="font-family:system-ui;max-width:560px;margin:30px auto;padding:16px;background:#fff;color:#000;border-radius:12px"><h2 style="color:#b00020">Some files are out of date</h2><p>Upload ALL of these to GitHub: engine.js, api.js, game1.js, game2.js, game3.js, game4.js, index.html, board.html. Then reload this page with Ctrl+Shift+R (Cmd+Shift+R on a Mac).</p></div>';
+  document.body.innerHTML = '<div style="font-family:system-ui;max-width:560px;margin:30px auto;padding:16px;background:#fff;color:#000;border-radius:12px"><h2 style="color:#b00020">Some files are out of date</h2><p>Upload ALL of these to GitHub: engine.js, api.js, day1.js, day2.js, day3.js, index.html, board.html. Then reload this page with Ctrl+Shift+R (Cmd+Shift+R on a Mac).</p></div>';
 }
 window.addEventListener('error', e => { const d = document.getElementById('dbg') || document.body.appendChild(Object.assign(document.createElement('div'), { id: 'dbg', style: 'position:fixed;bottom:0;left:0;right:0;background:#b00020;color:#fff;padding:6px;font:12px system-ui' })); d.textContent = 'Error: ' + e.message; });
 const esc = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
@@ -88,22 +86,21 @@ function standings() {
 function draw() {
   if (!st) return;
   const G = GAMES[st.game], list = standings();
-  $('gname').textContent = G ? G.name : 'Game ' + st.game + ' (not built yet)';
-  $('rinfo').textContent = st.round === 0 ? 'Lobby: waiting to start' : `Round ${st.round} of 4 · ` + (isOpen() ? 'OPEN' : 'closed');
+  $('gname').textContent = G ? G.name : 'Day ' + st.game + ' (not built yet)';
+  $('rinfo').textContent = st.round === 0 ? 'Lobby: waiting to start' : `Game ${st.round} of 3 · ` + (isOpen() ? 'OPEN' : 'closed');
   $('codeShow').textContent = st.code;
   const url = new URL('index.html?code=' + encodeURIComponent(st.code), location.href).href;
   if (url !== lastQr && typeof qrcode === 'function') {
     lastQr = url; const q = qrcode(0, 'M'); q.addData(url); q.make(); $('qr').innerHTML = q.createSvgTag(4, 0);
   }
   const answered = rows.filter(a => a.game === st.game && a.round === st.round).length;
-  $('stat').textContent = `${list.length} players · ${answered} answered this round · ${url.replace(/^https?:\/\//, '')}`;
+  $('stat').textContent = `${list.length} players · ${answered} answered this game · ${url.replace(/^https?:\/\//, '')}`;
   $('top5').innerHTML = list.slice(0, 5).map((p, i) => `<tr><td>${i + 1}</td><td>${esc(p.s)}</td><td class="n">${money(p.bal)}</td></tr>`).join('');
 }
 
-// Money carries over, so load every game up to the current one (one request per game keeps each under the 1000-row API limit).
+// Each day starts fresh, so only the current day's answers are needed (about 300 rows, under the 1000-row API limit).
 async function loadRows() {
-  const per = await Promise.all([1, 2, 3, 4].filter(g => g <= st.game).map(g => API.answers(g)));
-  return [].concat(...per);
+  return API.answers(st.game);
 }
 
 async function poll() {
@@ -136,11 +133,11 @@ $('lobby').onclick = () => control(0, 0);
 $('csv').onclick = () => {
   if (!st) return;
   const list = standings(), top = list.length ? list[0].bal : 1;
-  const lines = ['Login ID,Game,Balance,Points (%)'].concat(
+  const lines = ['Login ID,Day,Balance,Points (%)'].concat(
     list.map(p => [p.s, st.game, p.bal, Math.round(1000 * p.bal / top) / 10].join(',')));
   const a = document.createElement('a');
   a.href = URL.createObjectURL(new Blob([lines.join('\n')], { type: 'text/csv' }));
-  a.download = 'game' + st.game + '_scores.csv'; a.click();
+  a.download = 'day' + st.game + '_scores.csv'; a.click();
 };
 if (!ready) fatal(); else poll();
 </script>

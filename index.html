@@ -19,29 +19,31 @@
   #timer{font-size:1.6rem;font-variant-numeric:tabular-nums}
   .err{color:#b00020}.good{color:#0b6b3a}.muted{color:#5b6773;font-size:.9rem}
   table{width:100%;border-collapse:collapse} td{padding:4px 0}
+  .what{font-size:1.05rem;font-weight:600} ul.facts{padding-left:20px;margin:8px 0} ul.facts li{margin:6px 0;line-height:1.4}
+  .hint{background:#fff8e1;border-left:4px solid #f2b705;padding:10px;border-radius:6px;line-height:1.45}
 </style>
 </head>
 <body>
 <main id="app"></main>
-<script src="config.js"></script>
-<script src="engine.js"></script>
-<script src="game1.js"></script>
-<script src="game2.js"></script>
-<script src="game3.js"></script>
-<script src="game4.js"></script>
-<script src="api.js"></script>
+<script src="config.js?v=3"></script>
+<script src="engine.js?v=3"></script>
+<script src="day1.js?v=3"></script>
+<script src="day2.js?v=3"></script>
+<script src="day3.js?v=3"></script>
+<script src="api.js?v=3"></script>
 <script>
 const $ = id => document.getElementById(id), app = $('app');
 const store = { get: k => { try { return localStorage.getItem(k) || ''; } catch (e) { return ''; } },
                 set: (k, v) => { try { localStorage.setItem(k, v); } catch (e) {} } };
 const esc = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+const steps = h => esc(h).split('. ').join('.<br>');   // one hint step per line
 const money = n => 'H$' + Math.round(n).toLocaleString('en-US');
 
 // If some files on the website are older than others, say so instead of failing silently.
 const ready = typeof Engine !== 'undefined' && typeof Engine.cumulative === 'function' && typeof API !== 'undefined' && typeof API.mine === 'function' &&
-              typeof GAMES !== 'undefined' && [1, 2, 3, 4].every(g => GAMES[g]);
+              typeof GAMES !== 'undefined' && [1, 2, 3].every(g => GAMES[g]);
 function fatal() {
-  document.body.innerHTML = '<div style="font-family:system-ui;max-width:560px;margin:30px auto;padding:16px;background:#fff;color:#000;border-radius:12px"><h2 style="color:#b00020">Some files are out of date</h2><p>Upload ALL of these to GitHub: engine.js, api.js, game1.js, game2.js, game3.js, game4.js, index.html, board.html. Then reload this page with Ctrl+Shift+R (Cmd+Shift+R on a Mac).</p></div>';
+  document.body.innerHTML = '<div style="font-family:system-ui;max-width:560px;margin:30px auto;padding:16px;background:#fff;color:#000;border-radius:12px"><h2 style="color:#b00020">Some files are out of date</h2><p>Upload ALL of these to GitHub: engine.js, api.js, day1.js, day2.js, day3.js, index.html, board.html. Then reload this page with Ctrl+Shift+R (Cmd+Shift+R on a Mac).</p></div>';
 }
 window.addEventListener('error', e => { const d = document.getElementById('dbg') || document.body.appendChild(Object.assign(document.createElement('div'), { id: 'dbg', style: 'position:fixed;bottom:0;left:0;right:0;background:#b00020;color:#fff;padding:6px;font:12px system-ui' })); d.textContent = 'Error: ' + e.message; });
 
@@ -98,27 +100,29 @@ function draw() {
   } else {
     const R = Engine.build(st.game, me, r);
     if (isOpen()) {
-      html += `<div class="card"><div class="bar"><span>Round ${r} of ${G.rounds.length} · ${esc(R.lesson)}</span><span id="timer"></span></div></div>`;
-      if (mine[r]) html += `<div class="card good"><h2>✓ Answer saved</h2><p>Wait for the timer to finish. Results appear here.</p></div>`;
+      html += `<div class="card"><div class="bar"><span>Game ${r} of ${G.rounds.length} · ${esc(R.lesson)}</span><span id="timer"></span></div></div>`;
+      if (mine[r]) html += `<div class="card good"><h2>✓ Answer saved</h2><p>Wait for the timer to finish. Your results appear here.</p></div>`;
       else if (pending) html += `<div class="card"><h2 class="err">⚠ Saving… not saved yet</h2><p>Keep this page open. It retries by itself.</p></div>`;
       else {
-        html += `<div class="card"><h2>${esc(R.title)}</h2><p>${esc(R.story)}</p><form id="f">` +
+        html += `<div class="card"><h2>${esc(R.title)}</h2><p class="what">${esc(R.what)}</p>` +
+          `<ul class="facts">${R.facts.map(x => `<li>${esc(x)}</li>`).join('')}</ul>` +
+          `<p class="hint"><b>Hint:</b><br>${steps(R.hint)}</p><p><b>Your choice:</b></p><form id="f">` +
           R.options.map(o => `<label class="opt"><input type="radio" name="ch" value="${o.id}"> ${esc(o.label)}</label>`).join('') +
-          `<p class="muted">Optional bonus (+$${Engine.BONUS} each if close).</p>` +
+          `<p class="muted">Optional bonus: +${money(Engine.BONUS * Engine.SCALE)} for each answer that is close.</p>` +
           R.asks.map((a, i) => `<label for="n${i}">${esc(a.label)}${a.kind === 'num' ? '' : ' (decimal like 0.447, or %)'}</label><input id="n${i}" inputmode="${a.kind === 'num' ? 'text' : 'decimal'}">`).join('') +
           `<button type="submit" id="sub">Submit answer</button><p class="err" id="fm"></p></form></div>`;
       }
     } else {
       const res = Engine.result(R, mine[r]);
       const lab = id => R.options.find(o => o.id === id).label;
-      html += `<div class="card"><h2>Round ${r} results · ${esc(R.lesson)}</h2>` +
+      html += `<div class="card"><h2>Game ${r} results · ${esc(R.lesson)}</h2>` +
         (res.answered ? `<p>You chose: <b>${esc(lab(mine[r].choice))}</b></p>` : `<p class="err">You did not answer in time. This counts as the worst option.</p>`) +
         `<p>Best choice: <b>${esc(lab(res.best))}</b></p>` +
         `<p>${res.delta < -0.005 ? 'Money left on the table: ' + money(-res.delta * Engine.SCALE) : '<span class="good">Perfect choice!</span>'}` +
         (res.bonus ? ` · Bonus: +${money(res.bonus * Engine.SCALE)}` : '') + `</p>` +
         `<table>` + R.options.map(o => `<tr><td>${esc(o.label)}</td><td align=right>net $${R.values[o.id].toFixed(2)}</td></tr>`).join('') + `</table>` +
         R.asks.map((a, i) => `<p class="muted">${esc(a.label)}: <b>${a.answer.toFixed(3)}</b> ${res.right[i] ? '✓' : ''}</p>`).join('') +
-        `</div><p class="muted">Waiting for the next round…</p>`;
+        `<p class="hint"><b>How to solve it:</b><br>${steps(R.hint)}</p></div><p class="muted">Waiting for the next game…</p>`;
     }
   }
   app.innerHTML = html;

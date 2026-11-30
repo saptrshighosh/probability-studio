@@ -85,12 +85,10 @@
   function balance(game, student, rows, upTo) {
     return Math.round(START + SCALE * gameSum(game, student, rows, upTo));
   }
-  // Running balance: money carries over. Earlier games count in full (skipped rounds = worst option),
-  // the current game counts up to round `upTo`.
+  // Running balance for one class day (engine "game" = a day, "round" = one of its 3 games).
+  // Each day starts fresh at H$1,000,000; money carries over between the games inside that day.
   function cumulative(student, rows, game, upTo) {
-    let sum = 0;
-    for (let g = 1; g < game; g++) if (GAMES[g]) sum += gameSum(g, student, rows, GAMES[g].rounds.length);
-    return Math.round(START + SCALE * (sum + gameSum(game, student, rows, upTo)));
+    return balance(game, student, rows, upTo);
   }
 
   const Engine = { START, SCALE, BONUS, hash, rng, pick, comb, fact, binom, pois, Phi, build, result, balance, cumulative };

@@ -56,7 +56,7 @@ You already have a GitHub account, so:
 1. Go to **github.com**, click **+** (top right), then **New repository**.
    Name it `probability-studio` and choose **Public**. If you tick "Add a README" or a license, GitHub creates the repo with those files already in it (that is fine).
 2. On the repository page, click the **+** button next to "Go to file", then **Upload files**. (An empty repo shows an "uploading an existing file" link instead.)
-3. Open the unzipped folder and select **the files inside it**: `index.html`, `board.html`, `engine.js`, `game1.js`, `game2.js`, `game3.js`, `game4.js`, `api.js`, `config.js`, `qrcode.js`, `test.js`, `test_games.js`, `README.md`. Drag them into the browser.
+3. Open the unzipped folder and select **the files inside it**: `index.html`, `board.html`, `engine.js`, `day1.js`, `day2.js`, `day3.js`, `api.js`, `config.js`, `qrcode.js`, `test.js`, `test_games.js`, `README.md`. Drag them into the browser.
    **Do not upload the `setup-only` folder.**
 4. Click **Commit changes**.
 5. Go to the repository's **Settings**, then **Pages**. Under "Build and deployment" choose **Deploy from a branch**, branch **main**, folder **/(root)**, and click **Save**.
@@ -78,7 +78,7 @@ If you change a file later (for example `config.js`), open it on GitHub, click t
 2. Students scan the QR code, or type the link and the session code. The QR code already contains the session code.
 3. Click **Open round 1**. When the timer ends, the round closes by itself and the leaderboard updates. Click **Open round 2**, and so on.
 4. You can click **Close round now** to end a round early.
-5. After round 4, click **Download CSV for Canvas**.
+5. After game 3 of the day, click **Download CSV for Canvas**.
 
 Canvas upload: the CSV has `Login ID, Game, Balance, Points (%)`. Canvas's own import needs its own column layout. The easiest route is to export your Canvas gradebook, paste the Points column next to each student's login ID, and import that file. Send me a sample Canvas export header if you want me to produce the exact format.
 
@@ -106,7 +106,7 @@ Canvas upload: the CSV has `Login ID, Game, Balance, Points (%)`. Canvas's own i
 
 ## Files
 
-`index.html` student page · `board.html` your page · `engine.js` scoring · `game1.js` to `game4.js` the four games' questions · `api.js` database helper · `config.js` your 2 keys · `qrcode.js` open-source QR library (MIT) · `test.js` and `test_games.js` math checks (run `node test.js` and `node test_games.js`; the second simulates every formula).
+`index.html` student page · `board.html` your page · `engine.js` scoring · `day1.js` to `day3.js` the questions for Dec 2, Dec 4 and Dec 7 · `api.js` database helper · `config.js` your 2 keys · `qrcode.js` open-source QR library (MIT) · `test.js` and `test_games.js` math checks (run `node test.js` and `node test_games.js`; the second simulates every formula).
 
 ## The four games
 
