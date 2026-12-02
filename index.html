@@ -783,7 +783,45 @@ function draw() {
 
   }
 
+// NEW CHANGE:
+// Do not display previous game results to new students
+// who have not participated in the current day.
 
+  if (
+    r > 0 &&
+    !isOpen() &&
+    !allMine.some(a => Number(a.game) === Number(st.game))
+  ) {
+
+    app.innerHTML = `
+      <h1>🎄 ${esc(G.name)}</h1>
+
+      <div class="card">
+        <div class="bar">
+          <span>OU ID: ${esc(maskId(me))}</span>
+          <button class="logout" id="logout">
+            Logout
+          </button>
+        </div>
+      </div>
+
+      <div class="card">
+        <h2>Waiting for the instructor to open the game…</h2>
+
+        <p>${esc(G.intro)}</p>
+
+        <p class="muted">
+          Keep this page open.
+          The questions will appear automatically
+          when the instructor starts the game.
+        </p>
+      </div>
+    `;
+
+    $('logout').onclick = logout;
+
+    return;
+  }
   const bal = Engine.cumulative(
     me,
     allMine,
