@@ -1,68 +1,42 @@
 // Day 1 (Dec 2): Holiday Shopping Day
 // Binomial distribution, Conditional probability, Bayes' theorem.
 //
-// NEW CHANGE:
 // All students receive the same questions, numerical values,
 // answer choices, and correct answers.
-// Compatible with the existing engine.js and index.html.
 
 (function (root) {
 
   const E = root.Engine;
 
-
   // =========================================
   // MULTIPLE-CHOICE HELPER FUNCTION
   // =========================================
 
-  // OLD BEHAVIOR:
-  // Answer choices and probabilities were randomized.
-
-  // NEW CHANGE:
-  // Use fixed answer choices in the same order for everyone.
-  // Keep answer values numeric for engine and Supabase compatibility.
-
   function mcq(label, answers, correctIndex, format, extra) {
 
     const choices = answers.map((value, i) => ({
-
       id: String.fromCharCode(65 + i),
-
       label: format(value),
-
-      value: typeof value === 'number'
-        ? value
-        : i + 1,
-
+      value: typeof value === 'number' ? value : i + 1,
       correct: i === correctIndex
-
     }));
 
     const correct = choices[correctIndex];
 
     return Object.assign({
-
       label,
-
       type: 'multiple-choice',
-
       answer: correct.value,
-
       choices,
-
       correctChoice: correct.id,
-
       tol: 0
-
     }, extra || {});
 
   }
 
-
   // Format probability answers to four decimal places.
 
   const probability = v => v.toFixed(4);
-
 
   // Format monetary answers to two decimal places.
 
@@ -78,7 +52,6 @@
     name: 'Dec 2 · Holiday Shopping Day',
 
     intro:
-
       'Three holiday shopping decisions await you today. ' +
       'Answer the multiple-choice questions before making ' +
       'your final decision. Use your probability knowledge ' +
@@ -86,13 +59,11 @@
 
     rounds: [
 
-
       // =========================================
       // GAME 1: BINOMIAL DISTRIBUTION
       // =========================================
 
       function (rnd) {
-
 
         // OLD CODE: Randomized parameters.
         //
@@ -100,27 +71,20 @@
         // const pB = E.pick(rnd, [0.8, 0.85, 0.88]);
         // const d = E.pick(rnd, [2, 4, 6, 8, 10]);
 
-
-        // NEW CHANGE:
         // Fixed parameters for every student.
 
         const pA = 0.95;
-
         const pB = 0.85;
-
         const d = 10;
-
         const L = 50;
 
-
-        // Original probability calculations.
+        // Probability calculations.
 
         const okA = Math.pow(pA, 4);
 
         const okB =
           E.binom(5, 4, pB) +
           E.binom(5, 5, pB);
-
 
         return {
 
@@ -129,12 +93,10 @@
           title: 'Which pack of tree lights?',
 
           what:
-
             'You are decorating your Christmas tree and need ' +
             'at least four working light strings. You find two ' +
             'different packs at the store. Consider the ' +
             'following information before making your decision.',
-
 
           // GIVEN INFORMATION
 
@@ -157,13 +119,14 @@
 
           ],
 
-
-          // No hints before students submit.
+          // No hints while the game is open.
 
           hint: '',
 
 
-          // Explanation displayed after the timer ends.
+          // =========================================
+          // DETAILED SOLUTION — AFTER GAME CLOSES
+          // =========================================
 
           postSubmissionHint:
 
@@ -187,7 +150,19 @@
             okB.toFixed(4) + '. ' +
 
             'Expected cost = Purchase price + $50 × ' +
-            'P(fewer than four strings work).',
+            'P(fewer than four strings work). ' +
+
+            'Pack A expected cost = $20 + $50 × (1 − ' +
+            okA.toFixed(4) + ') ≈ $' +
+            (20 + L * (1 - okA)).toFixed(2) + '. ' +
+
+            'Pack B expected cost = $30 + $50 × (1 − ' +
+            okB.toFixed(4) + ') ≈ $' +
+            (20 + d + L * (1 - okB)).toFixed(2) + '. ' +
+
+            'Pack A has the lower expected cost and is therefore ' +
+            'the best financial choice, although Pack B has a ' +
+            'higher probability of providing four working strings.',
 
 
           // =========================================
@@ -195,7 +170,6 @@
           // =========================================
 
           asks: [
-
 
             // QUESTION 1
             // Correct answer: B. Binomial distribution.
@@ -208,15 +182,10 @@
               'working light strings?',
 
               [
-
                 'Bernoulli distribution',
-
                 'Binomial distribution',
-
                 'Normal distribution',
-
                 'Poisson distribution'
-
               ],
 
               1,
@@ -238,15 +207,10 @@
               'light strings?',
 
               [
-
                 Number(okA.toFixed(4)),
-
                 0.8625,
-
                 0.8514,
-
                 0.8451
-
               ],
 
               0,
@@ -266,15 +230,10 @@
               'light strings?',
 
               [
-
                 0.8125,
-
                 0.8145,
-
                 Number(okB.toFixed(4)),
-
                 0.8253
-
               ],
 
               2,
@@ -286,14 +245,13 @@
           ],
 
 
-          // QUESTION 4
-          // Final personal decision.
-          // Either choice receives one participation point.
+          // =========================================
+          // QUESTION 4: FINAL PERSONAL DECISION
+          // =========================================
 
           decision: {
 
             label:
-
               'Considering the reliability and cost of both ' +
               'packs, which purchasing strategy would you choose?',
 
@@ -303,33 +261,25 @@
 
           },
 
-
           options: [
 
             {
-
               id: 'A',
 
               label:
-
                 'Pack A — Buy fewer but more reliable ' +
                 'light strings.'
-
             },
 
             {
-
               id: 'B',
 
               label:
-
                 'Pack B — Buy more but less reliable light ' +
                 'strings, with one acting as a backup.'
-
             }
 
           ],
-
 
           // Original financial scoring retained.
 
@@ -340,7 +290,6 @@
             B: -(20 + d) - L * (1 - okB)
 
           },
-
 
           p: { pA, pB }
 
@@ -355,7 +304,6 @@
 
       function (rnd) {
 
-
         // OLD CODE: Randomized parameters.
         //
         // const pF = E.pick(rnd, [0.4, 0.5, 0.6]);
@@ -363,47 +311,32 @@
         // const jS = E.pick(rnd, [0.06, 0.08, 0.1]);
         // const fee = E.pick(rnd, [3, 4, 5, 6]);
 
-
-        // NEW CHANGE:
         // Fixed parameters for every student.
 
         const pF = 0.40;
-
         const jF = 0.03;
-
         const jS = 0.08;
-
         const fee = 6;
-
         const L = 50;
-
         const pS = 0.60;
-
 
         // Total order counts.
 
         const fast = 40;
-
         const slow = 60;
 
         const fastLate = 3;
-
         const slowLate = 8;
-
 
         // Conditional probabilities.
 
         const lateF = fastLate / fast;
-
         const lateS = slowLate / slow;
-
 
         // Expected shipping costs.
 
         const costF = fee + L * lateF;
-
         const costS = L * lateS;
-
 
         return {
 
@@ -412,7 +345,6 @@
           title: 'FastShip or SlowPost?',
 
           what:
-
             'You are mailing a holiday gift and must choose ' +
             'between two shipping services. Imagine that a ' +
             'store shipped exactly 100 orders last December.',
@@ -438,11 +370,14 @@
 
           ],
 
+          // No hints while the game is open.
 
           hint: '',
 
 
-          // Explanation displayed after the timer ends.
+          // =========================================
+          // DETAILED SOLUTION — AFTER GAME CLOSES
+          // =========================================
 
           postSubmissionHint:
 
@@ -474,7 +409,6 @@
 
           asks: [
 
-
             // QUESTION 1
             // Correct answer: A. 0.0750.
 
@@ -484,15 +418,10 @@
               'through FastShip.',
 
               [
-
                 Number(lateF.toFixed(4)),
-
                 0.7500,
-
                 0.0570,
-
                 0.5700
-
               ],
 
               0,
@@ -511,15 +440,10 @@
               'through SlowPost.',
 
               [
-
                 0.3300,
-
                 Number(lateS.toFixed(4)),
-
                 0.0330,
-
                 0.0133
-
               ],
 
               1,
@@ -538,15 +462,10 @@
               'your gift through FastShip.',
 
               [
-
                 9.00,
-
                 Number(costF.toFixed(2)),
-
                 10.75,
-
                 1.75
-
               ],
 
               1,
@@ -567,15 +486,10 @@
               'your gift through SlowPost.',
 
               [
-
                 0.00,
-
                 Number(costS.toFixed(2)),
-
                 7.50,
-
                 1.00
-
               ],
 
               1,
@@ -589,14 +503,13 @@
           ],
 
 
-          // QUESTION 5
-          // Final financial decision.
-          // Correct answer: SlowPost.
+          // =========================================
+          // QUESTION 5: FINAL FINANCIAL DECISION
+          // =========================================
 
           decision: {
 
             label:
-
               'Which shipping service would you choose ' +
               'to minimize your expected cost?',
 
@@ -606,27 +519,19 @@
 
           },
 
-
           options: [
 
             {
-
               id: 'F',
-
               label: 'FastShip'
-
             },
 
             {
-
               id: 'S',
-
               label: 'SlowPost'
-
             }
 
           ],
-
 
           // Original financial scoring retained.
 
@@ -637,7 +542,6 @@
             S: -costS
 
           },
-
 
           p: { pF, jF, jS }
 
@@ -652,7 +556,6 @@
 
       function (rnd) {
 
-
         // OLD CODE: Randomized parameters.
         //
         // const pf = E.pick(rnd, [0.1, 0.15, 0.2, 0.25]);
@@ -660,20 +563,13 @@
         // const sr = E.pick(rnd, [0.2, 0.3, 0.4]);
         // const save = E.pick(rnd, [10, 15, 20]);
 
-
-        // NEW CHANGE:
         // Fixed parameters for every student.
 
         const pf = 0.10;
-
         const sf = 0.90;
-
         const sr = 0.40;
-
         const save = 15;
-
         const L = 40;
-
 
         // Total probability of a stock photo.
 
@@ -681,16 +577,13 @@
           sf * pf +
           sr * (1 - pf);
 
-
         // Posterior probability of a fake charger.
 
         const post = sf * pf / pStock;
 
-
         // Expected net savings.
 
         const net = save - L * post;
-
 
         return {
 
@@ -699,7 +592,6 @@
           title: 'Is this charger fake?',
 
           what:
-
             'While shopping for the holidays, you find an ' +
             'online seller offering a phone charger at a ' +
             'lower price than the official store. You must ' +
@@ -731,11 +623,14 @@
 
           ],
 
+          // No hints while the game is open.
 
           hint: '',
 
 
-          // Explanation displayed after the timer ends.
+          // =========================================
+          // DETAILED SOLUTION — AFTER GAME CLOSES
+          // =========================================
 
           postSubmissionHint:
 
@@ -774,7 +669,6 @@
 
           asks: [
 
-
             // QUESTION 1
             // Correct answer: C. 0.4500.
 
@@ -784,15 +678,10 @@
               'charger listing uses a stock photo?',
 
               [
-
                 0.4000,
-
                 0.5400,
-
                 Number(pStock.toFixed(4)),
-
                 0.4900
-
               ],
 
               2,
@@ -812,15 +701,10 @@
               'charger is fake?',
 
               [
-
                 Number(post.toFixed(4)),
-
                 0.0900,
-
                 0.4500,
-
                 0.2500
-
               ],
 
               0,
@@ -832,14 +716,13 @@
           ],
 
 
-          // QUESTION 3
-          // Final financial decision.
-          // Correct answer: Yes.
+          // =========================================
+          // QUESTION 3: FINAL FINANCIAL DECISION
+          // =========================================
 
           decision: {
 
             label:
-
               'Based on the expected financial outcome, ' +
               'is buying the charger from the online seller ' +
               'worth the risk?',
@@ -850,27 +733,19 @@
 
           },
 
-
           options: [
 
             {
-
               id: 'C',
-
               label: 'Yes'
-
             },
 
             {
-
               id: 'O',
-
               label: 'No'
-
             }
 
           ],
-
 
           // Original financial scoring retained.
 
@@ -881,7 +756,6 @@
             O: 0
 
           },
-
 
           p: { pf, sf, sr }
 
