@@ -1,51 +1,30 @@
-// Day 1 (Dec 2): Binomial, Conditional probability, Bayes' theorem.
-// Each game: scenario, facts, multiple-choice questions,
-// final financial decision, and post-submission explanation.
+// Day 1 (Dec 2): Holiday Shopping Day
+// Binomial distribution, Conditional probability, Bayes' theorem.
+//
+// NEW CHANGE:
+// All students receive the same questions, numerical values,
+// answer choices, and correct answers.
+// Compatible with the existing engine.js and index.html.
 
 (function (root) {
 
   const E = root.Engine;
 
 
-  // NEW CHANGE: MULTIPLE-CHOICE HELPER FUNCTIONS
+  // =========================================
+  // MULTIPLE-CHOICE HELPER FUNCTION
+  // =========================================
 
-  // Randomize answer positions.
+  // OLD BEHAVIOR:
+  // Answer choices and probabilities were randomized.
 
-  function shuffle(rnd, items) {
+  // NEW CHANGE:
+  // Use fixed answer choices in the same order for everyone.
+  // Keep answer values numeric for engine and Supabase compatibility.
 
-    const pool = items.slice();
-    const result = [];
+  function mcq(label, answers, correctIndex, format, extra) {
 
-    while (pool.length) {
-
-      const item = E.pick(rnd, pool);
-
-      result.push(item);
-
-      pool.splice(pool.indexOf(item), 1);
-    }
-
-    return result;
-  }
-
-
-  // Create a multiple-choice question.
-  // Numeric values are retained for compatibility
-  // with the existing engine and Supabase nums array.
-
-  function mcq(
-    rnd,
-    label,
-    answer,
-    distractors,
-    format,
-    extra
-  ) {
-
-    const choices = shuffle(
-      rnd,
-      [answer, ...distractors]
-    ).map((value, i) => ({
+    const choices = answers.map((value, i) => ({
 
       id: String.fromCharCode(65 + i),
 
@@ -55,10 +34,11 @@
         ? value
         : i + 1,
 
-      correct: value === answer
+      correct: i === correctIndex
+
     }));
 
-    const correct = choices.find(c => c.correct);
+    const correct = choices[correctIndex];
 
     return Object.assign({
 
@@ -75,112 +55,27 @@
       tol: 0
 
     }, extra || {});
+
   }
 
 
-  // Create four probability choices.
-  // Values are rounded to four decimal places.
+  // Format probability answers to four decimal places.
 
-  function probability(rnd, label, raw) {
-
-    const scale = 10000;
-
-    const n = Math.round(raw * scale);
-
-    const candidates = [
-
-      n + 90,
-      n - 110,
-      n + 210,
-      n - 230,
-      n + 310,
-      n - 350,
-      n + 410,
-      n - 450
-
-    ];
-
-    const wrong = [...new Set(candidates)]
-
-      .filter(v =>
-        v >= 0 &&
-        v <= scale &&
-        v !== n
-      )
-
-      .slice(0, 3);
-
-    return mcq(
-
-      rnd,
-
-      label,
-
-      n / scale,
-
-      wrong.map(v => v / scale),
-
-      v => v.toFixed(4)
-
-    );
-  }
+  const probability = v => v.toFixed(4);
 
 
-  // Create four expected-cost choices.
-  // Dollar amounts are rounded to two decimal places.
+  // Format monetary answers to two decimal places.
 
-  function cost(rnd, label, raw, free) {
-
-    const n = Math.round(raw * 100);
-
-    const candidates = [
-
-      ...(free ? [0] : []),
-
-      n + 100,
-      n - 100,
-      n + 200,
-      n - 200,
-      n + 300
-
-    ];
-
-    const wrong = [...new Set(candidates)]
-
-      .filter(v => v >= 0 && v !== n)
-
-      .slice(0, 3);
-
-    return mcq(
-
-      rnd,
-
-      label,
-
-      n / 100,
-
-      wrong.map(v => v / 100),
-
-      v => '$' + v.toFixed(2),
-
-      { kind: 'num' }
-
-    );
-  }
+  const money = v => '$' + v.toFixed(2);
 
 
+  // =========================================
   // DAY 1: HOLIDAY SHOPPING DAY
+  // =========================================
 
   root.GAMES[1] = {
 
     name: 'Dec 2 · Holiday Shopping Day',
-
-    // OLD INTRO:
-    // intro: 'Three shopping decisions today.
-    // Every game has a hint with the formula you need.',
-
-    // NEW CHANGE:
-    // Students solve the questions before deciding.
 
     intro:
 
@@ -192,21 +87,33 @@
     rounds: [
 
 
-  
+      // =========================================
       // GAME 1: BINOMIAL DISTRIBUTION
-  
+      // =========================================
 
       function (rnd) {
 
-        // Original randomized parameters retained.
 
-        const pA = E.pick(rnd, [0.9, 0.92, 0.95]);
+        // OLD CODE: Randomized parameters.
+        //
+        // const pA = E.pick(rnd, [0.9, 0.92, 0.95]);
+        // const pB = E.pick(rnd, [0.8, 0.85, 0.88]);
+        // const d = E.pick(rnd, [2, 4, 6, 8, 10]);
 
-        const pB = E.pick(rnd, [0.8, 0.85, 0.88]);
 
-        const d = E.pick(rnd, [2, 4, 6, 8, 10]);
+        // NEW CHANGE:
+        // Fixed parameters for every student.
+
+        const pA = 0.95;
+
+        const pB = 0.85;
+
+        const d = 10;
 
         const L = 50;
+
+
+        // Original probability calculations.
 
         const okA = Math.pow(pA, 4);
 
@@ -215,125 +122,96 @@
           E.binom(5, 5, pB);
 
 
-        // NEW CHANGE:
-        // Use separate randomness for answer positions.
-        // This avoids consuming additional values from
-        // the original scenario random-number generator.
-
-        const qRnd = E.rng(
-          E.hash('day1-lights|' + [pA, pB, d].join('|'))
-        );
-
-
         return {
 
           lesson: 'Binomial distribution',
 
           title: 'Which pack of tree lights?',
 
-
-          // OLD QUESTION:
-          // what: 'You need 4 working light strings for
-          // your tree. Pick the pack that is less likely
-          // to leave you short.',
-
-
-          // NEW CHANGE: Present the scenario first.
-
           what:
 
             'You are decorating your Christmas tree and need ' +
             'at least four working light strings. You find two ' +
             'different packs at the store. Consider the ' +
-            'following information.',
+            'following information before making your decision.',
 
+
+          // GIVEN INFORMATION
 
           facts: [
 
             'Pack A contains 4 light strings and costs $20. ' +
-            'Each string has a probability of ' + pA +
-            ' of working successfully.',
+            'Each string has a probability of 0.95 of ' +
+            'working successfully.',
 
-            'Pack B contains 5 light strings and costs $' +
-            (20 + d) + '. Each string has a probability of ' +
-            pB + ' of working successfully.',
+            'Pack B contains 5 light strings and costs $30. ' +
+            'Each string has a probability of 0.85 of ' +
+            'working successfully.',
 
             'Each light string works or fails independently ' +
             'of the others.',
 
             'If fewer than four light strings work, you must ' +
             'return to the store. The additional trip and ' +
-            'replacement purchase cost $' + L + '.'
+            'replacement purchase cost $50.'
 
           ],
 
 
-          // OLD BEHAVIOR:
-          // The binomial formula was displayed as a hint
-          // before students answered the questions.
-
-          // NEW CHANGE:
-          // Hide hints until the round closes.
+          // No hints before students submit.
 
           hint: '',
 
+
+          // Explanation displayed after the timer ends.
 
           postSubmissionHint:
 
             'This problem follows a binomial distribution ' +
             'because there is a fixed number of independent ' +
-            'trials, two possible outcomes per trial, and ' +
-            'a constant probability of success within each pack. ' +
+            'trials, two possible outcomes per trial, and a ' +
+            'constant probability of success within each pack. ' +
 
             'P(X = k) = C(n, k) × p^k × (1 − p)^(n − k). ' +
 
             'For Pack A, all four strings must work. ' +
 
-            'P(X = 4) = ' + pA + '^4 = ' +
+            'P(X = 4) = 0.95^4 = ' +
             okA.toFixed(4) + '. ' +
 
             'For Pack B, either four or five strings must work. ' +
 
-            'P(X ≥ 4) = P(X = 4) + P(X = 5) = ' +
+            'P(X ≥ 4) = P(X = 4) + P(X = 5). ' +
+
+            'P(X ≥ 4) = 5 × 0.85^4 × 0.15 + 0.85^5 = ' +
             okB.toFixed(4) + '. ' +
 
-            'Expected cost = Purchase price + $' + L +
-            ' × P(fewer than four strings work).',
+            'Expected cost = Purchase price + $50 × ' +
+            'P(fewer than four strings work).',
 
 
-          // OLD CODE:
-          // asks: [
-          //   {
-          //     label: 'Pack A: P(all 4 strings work)',
-          //     answer: okA, tol: 0.01
-          //   },
-          //   {
-          //     label: 'Pack B: P(at least 4 of 5 work)',
-          //     answer: okB, tol: 0.01
-          //   }
-          // ],
-
-
-          // NEW CHANGE:
-          // Three required academic multiple-choice questions.
+          // =========================================
+          // ACADEMIC QUESTIONS
+          // =========================================
 
           asks: [
 
-            // QUESTION 1: Identify the distribution.
+
+            // QUESTION 1
+            // Correct answer: B. Binomial distribution.
+            // Incorrect answer deduction: H$1,000.
 
             mcq(
-
-              qRnd,
 
               'Which probability distribution is most ' +
               'appropriate for modeling the number of ' +
               'working light strings?',
 
-              'Binomial distribution',
-
               [
 
                 'Bernoulli distribution',
+
+                'Binomial distribution',
 
                 'Normal distribution',
 
@@ -341,50 +219,76 @@
 
               ],
 
-              v => v,
+              1,
 
-              // Highest academic-question deduction.
+              v => v,
 
               { penalty: 1000 }
 
             ),
 
 
-            // QUESTION 2: Pack A probability.
+            // QUESTION 2
+            // Correct answer: A. 0.8145.
 
-            probability(
-
-              qRnd,
+            mcq(
 
               'What is the probability that Pack A will ' +
               'successfully provide at least four working ' +
               'light strings?',
 
-              okA
+              [
+
+                Number(okA.toFixed(4)),
+
+                0.8625,
+
+                0.8514,
+
+                0.8451
+
+              ],
+
+              0,
+
+              probability
 
             ),
 
 
-            // QUESTION 3: Pack B probability.
+            // QUESTION 3
+            // Correct answer: C. 0.8352.
 
-            probability(
-
-              qRnd,
+            mcq(
 
               'What is the probability that Pack B will ' +
               'successfully provide at least four working ' +
               'light strings?',
 
-              okB
+              [
+
+                0.8125,
+
+                0.8145,
+
+                Number(okB.toFixed(4)),
+
+                0.8253
+
+              ],
+
+              2,
+
+              probability
 
             )
 
           ],
 
 
-          // NEW CHANGE:
-          // QUESTION 4: Final personal decision.
-          // One participation point, regardless of choice.
+          // QUESTION 4
+          // Final personal decision.
+          // Either choice receives one participation point.
 
           decision: {
 
@@ -419,8 +323,8 @@
 
               label:
 
-                'Pack B — Buy more but less reliable ' +
-                'light strings, with one acting as a backup.'
+                'Pack B — Buy more but less reliable light ' +
+                'strings, with one acting as a backup.'
 
             }
 
@@ -445,68 +349,60 @@
       },
 
 
-  
+      // =========================================
       // GAME 2: CONDITIONAL PROBABILITY
-  
+      // =========================================
 
       function (rnd) {
 
-        // Original randomized parameters retained.
 
-        const pF = E.pick(rnd, [0.4, 0.5, 0.6]);
+        // OLD CODE: Randomized parameters.
+        //
+        // const pF = E.pick(rnd, [0.4, 0.5, 0.6]);
+        // const jF = E.pick(rnd, [0.02, 0.03, 0.04]);
+        // const jS = E.pick(rnd, [0.06, 0.08, 0.1]);
+        // const fee = E.pick(rnd, [3, 4, 5, 6]);
 
-        const jF = E.pick(rnd, [0.02, 0.03, 0.04]);
 
-        const jS = E.pick(rnd, [0.06, 0.08, 0.1]);
+        // NEW CHANGE:
+        // Fixed parameters for every student.
 
-        const fee = E.pick(rnd, [3, 4, 5, 6]);
+        const pF = 0.40;
+
+        const jF = 0.03;
+
+        const jS = 0.08;
+
+        const fee = 6;
 
         const L = 50;
 
-        const pS = +(1 - pF).toFixed(2);
+        const pS = 0.60;
 
 
-        // NEW CHANGE:
-        // Convert percentages to actual order counts.
-        // There are exactly 100 orders.
+        // Total order counts.
 
-        const fast = Math.round(pF * 100);
+        const fast = 40;
 
-        const slow = 100 - fast;
+        const slow = 60;
 
-        const fastLate = Math.round(jF * 100);
+        const fastLate = 3;
 
-        const slowLate = Math.round(jS * 100);
+        const slowLate = 8;
 
 
-        // Original conditional probabilities retained.
+        // Conditional probabilities.
 
-        const lateF = jF / pF;
+        const lateF = fastLate / fast;
 
-        const lateS = jS / pS;
+        const lateS = slowLate / slow;
 
 
-        // NEW CHANGE:
-        // Calculate expected shipping costs.
+        // Expected shipping costs.
 
         const costF = fee + L * lateF;
 
         const costS = L * lateS;
-
-
-        // Separate answer-choice randomization.
-
-        const qRnd = E.rng(
-
-          E.hash(
-
-            'day1-shipping|' +
-
-            [pF, jF, jS, fee].join('|')
-
-          )
-
-        );
 
 
         return {
@@ -515,10 +411,6 @@
 
           title: 'FastShip or SlowPost?',
 
-
-          // NEW CHANGE:
-          // Present the story using 100 actual orders.
-
           what:
 
             'You are mailing a holiday gift and must choose ' +
@@ -526,142 +418,180 @@
             'store shipped exactly 100 orders last December.',
 
 
+          // GIVEN INFORMATION
+
           facts: [
 
-            fast + ' orders were shipped through FastShip, ' +
-            'and ' + fastLate + ' of those orders arrived late.',
+            '40 orders were shipped through FastShip, ' +
+            'and 3 of those orders arrived late.',
 
-            slow + ' orders were shipped through SlowPost, ' +
-            'and ' + slowLate + ' of those orders arrived late.',
+            '60 orders were shipped through SlowPost, ' +
+            'and 8 of those orders arrived late.',
 
-            'You pay $' + fee +
-            ' upfront to ship your gift through FastShip.',
+            'You pay $6 upfront to ship your gift ' +
+            'through FastShip.',
 
             'Shipping through SlowPost is free.',
 
             'If your gift arrives late, you must purchase ' +
-            'a rush replacement costing $' + L + '.'
+            'a rush replacement costing $50.'
 
           ],
 
 
-          // NEW CHANGE:
-          // Formula hidden during gameplay.
-
           hint: '',
 
 
+          // Explanation displayed after the timer ends.
+
           postSubmissionHint:
 
-            'Conditional probability: ' +
+            'Conditional probability is calculated as ' +
             'P(A | B) = P(A AND B) / P(B). ' +
 
             'For FastShip, P(late | FastShip) = ' +
-            fastLate + ' / ' + fast + ' = ' +
-            lateF.toFixed(4) + '. ' +
+            '3 / 40 = ' + lateF.toFixed(4) + '. ' +
 
             'For SlowPost, P(late | SlowPost) = ' +
-            slowLate + ' / ' + slow + ' = ' +
-            lateS.toFixed(4) + '. ' +
+            '8 / 60 = ' + lateS.toFixed(4) + '. ' +
 
             'Expected cost = Shipping fee + Replacement cost ' +
             '× Probability of late delivery. ' +
 
-            'Expected cost of FastShip = $' +
-            fee + ' + $' + L + ' × (' +
-            fastLate + ' / ' + fast + ') = $' +
-            costF.toFixed(2) + '. ' +
+            'Expected cost of FastShip = $6 + $50 × ' +
+            '(3 / 40) = $' + costF.toFixed(2) + '. ' +
 
-            'Expected cost of SlowPost = $0 + $' +
-            L + ' × (' + slowLate + ' / ' + slow +
-            ') = $' + costS.toFixed(2) + '. ' +
+            'Expected cost of SlowPost = $0 + $50 × ' +
+            '(8 / 60) = $' + costS.toFixed(2) + '. ' +
 
-            'The shipping service with the lower expected ' +
-            'cost is the financially better choice.',
+            'SlowPost is the financially better choice ' +
+            'because it has a lower expected shipping cost.',
 
 
-          // OLD CODE:
-          // asks: [
-          //   {
-          //     label: 'P(late | FastShip)',
-          //     answer: lateF, tol: 0.01
-          //   },
-          //   {
-          //     label: 'P(late | SlowPost)',
-          //     answer: lateS, tol: 0.01
-          //   }
-          // ],
-
-
-          // NEW CHANGE:
-          // Four academic multiple-choice questions.
+          // =========================================
+          // ACADEMIC QUESTIONS
+          // =========================================
 
           asks: [
 
-            // QUESTION 1: FastShip conditional probability.
 
-            probability(
+            // QUESTION 1
+            // Correct answer: A. 0.0750.
 
-              qRnd,
+            mcq(
 
               'Calculate the probability of late delivery ' +
               'through FastShip.',
 
-              lateF
+              [
+
+                Number(lateF.toFixed(4)),
+
+                0.7500,
+
+                0.0570,
+
+                0.5700
+
+              ],
+
+              0,
+
+              probability
 
             ),
 
 
-            // QUESTION 2: SlowPost conditional probability.
+            // QUESTION 2
+            // Correct answer: B. 0.1333.
 
-            probability(
-
-              qRnd,
+            mcq(
 
               'Calculate the probability of late delivery ' +
               'through SlowPost.',
 
-              lateS
+              [
+
+                0.3300,
+
+                Number(lateS.toFixed(4)),
+
+                0.0330,
+
+                0.0133
+
+              ],
+
+              1,
+
+              probability
 
             ),
 
 
-            // QUESTION 3: FastShip expected cost.
+            // QUESTION 3
+            // Correct answer: B. $9.75.
 
-            cost(
-
-              qRnd,
+            mcq(
 
               'Calculate the expected cost of shipping ' +
               'your gift through FastShip.',
 
-              costF,
+              [
 
-              false
+                9.00,
+
+                Number(costF.toFixed(2)),
+
+                10.75,
+
+                1.75
+
+              ],
+
+              1,
+
+              money,
+
+              { kind: 'num' }
 
             ),
 
 
-            // QUESTION 4: SlowPost expected cost.
+            // QUESTION 4
+            // Correct answer: B. $6.67.
 
-            cost(
-
-              qRnd,
+            mcq(
 
               'Calculate the expected cost of shipping ' +
               'your gift through SlowPost.',
 
-              costS,
+              [
 
-              true
+                0.00,
+
+                Number(costS.toFixed(2)),
+
+                7.50,
+
+                1.00
+
+              ],
+
+              1,
+
+              money,
+
+              { kind: 'num' }
 
             )
 
           ],
 
 
-          // NEW CHANGE:
-          // QUESTION 5: Final financial decision.
+          // QUESTION 5
+          // Final financial decision.
+          // Correct answer: SlowPost.
 
           decision: {
 
@@ -672,13 +602,7 @@
 
             grading: 'correctness',
 
-            correctOptions:
-
-              Math.abs(costF - costS) < 1e-9
-
-                ? ['F', 'S']
-
-                : [costF < costS ? 'F' : 'S']
+            correctOptions: ['S']
 
           },
 
@@ -722,21 +646,31 @@
       },
 
 
-  
+      // =========================================
       // GAME 3: BAYES' THEOREM
-  
+      // =========================================
 
       function (rnd) {
 
-        // Original randomized parameters retained.
 
-        const pf = E.pick(rnd, [0.1, 0.15, 0.2, 0.25]);
+        // OLD CODE: Randomized parameters.
+        //
+        // const pf = E.pick(rnd, [0.1, 0.15, 0.2, 0.25]);
+        // const sf = E.pick(rnd, [0.8, 0.9]);
+        // const sr = E.pick(rnd, [0.2, 0.3, 0.4]);
+        // const save = E.pick(rnd, [10, 15, 20]);
 
-        const sf = E.pick(rnd, [0.8, 0.9]);
 
-        const sr = E.pick(rnd, [0.2, 0.3, 0.4]);
+        // NEW CHANGE:
+        // Fixed parameters for every student.
 
-        const save = E.pick(rnd, [10, 15, 20]);
+        const pf = 0.10;
+
+        const sf = 0.90;
+
+        const sr = 0.40;
+
+        const save = 15;
 
         const L = 40;
 
@@ -744,9 +678,7 @@
         // Total probability of a stock photo.
 
         const pStock =
-
           sf * pf +
-
           sr * (1 - pf);
 
 
@@ -755,24 +687,9 @@
         const post = sf * pf / pStock;
 
 
-        // Expected net savings of the online purchase.
+        // Expected net savings.
 
         const net = save - L * post;
-
-
-        // Separate answer-choice randomization.
-
-        const qRnd = E.rng(
-
-          E.hash(
-
-            'day1-charger|' +
-
-            [pf, sf, sr, save].join('|')
-
-          )
-
-        );
 
 
         return {
@@ -780,7 +697,6 @@
           lesson: "Bayes' theorem",
 
           title: 'Is this charger fake?',
-
 
           what:
 
@@ -791,48 +707,46 @@
             'of purchasing a fake charger.',
 
 
+          // GIVEN INFORMATION
+
           facts: [
 
-            Math.round(pf * 100) +
-            '% of charger listings on the website are fake.',
+            '10% of charger listings on the website ' +
+            'are fake.',
 
             'Fake charger listings use a stock photo ' +
-            Math.round(sf * 100) +
-            '% of the time.',
+            '90% of the time.',
 
             'Genuine charger listings use a stock photo ' +
-            Math.round(sr * 100) +
-            '% of the time.',
+            '40% of the time.',
 
             'The online listing you are considering uses ' +
             'a stock photo rather than an original photograph.',
 
-            'Buying the charger online saves you $' +
-            save + ' compared with the official store.',
+            'Buying the charger online saves you $15 ' +
+            'compared with the official store.',
 
             'If the charger is fake, it breaks and causes ' +
-            'an additional financial loss of $' + L + '.'
+            'an additional financial loss of $40.'
 
           ],
 
 
-          // NEW CHANGE:
-          // Hide the formula during the round.
-
           hint: '',
 
 
+          // Explanation displayed after the timer ends.
+
           postSubmissionHint:
 
-            'First, calculate the total probability that a ' +
-            'listing uses a stock photo. ' +
+            'First, calculate the total probability that ' +
+            'a listing uses a stock photo. ' +
 
             'P(stock photo) = P(stock photo | fake) × P(fake) ' +
             '+ P(stock photo | genuine) × P(genuine). ' +
 
-            'P(stock photo) = (' + sf + ' × ' + pf +
-            ') + (' + sr + ' × ' +
-            (1 - pf).toFixed(2) + ') = ' +
+            'P(stock photo) = (0.90 × 0.10) + ' +
+            '(0.40 × 0.90) = ' +
             pStock.toFixed(4) + '. ' +
 
             "Next, apply Bayes' theorem. " +
@@ -840,76 +754,87 @@
             'P(fake | stock photo) = ' +
             'P(stock photo | fake) × P(fake) / P(stock photo). ' +
 
-            'P(fake | stock photo) = (' +
-            sf + ' × ' + pf + ') / ' +
-            pStock.toFixed(4) + ' ≈ ' +
+            'P(fake | stock photo) = (0.90 × 0.10) / 0.45 = ' +
             post.toFixed(4) + '. ' +
 
             'Expected net savings = Discount − Financial loss ' +
             '× P(fake | stock photo). ' +
 
-            'Expected net savings = $' + save +
-            ' − $' + L + ' × ' +
-            post.toFixed(4) + ' ≈ $' +
+            'Expected net savings = $15 − $40 × 0.20 = $' +
             net.toFixed(2) + '. ' +
 
-            'A positive expected net savings favors the ' +
-            'online purchase. A negative expected net savings ' +
-            'favors buying from the official store.',
+            'Since the expected net savings are positive, ' +
+            'buying online is the financially better choice ' +
+            'under the assumptions of this game.',
 
 
-          // OLD CODE:
-          // asks: [
-          //   {
-          //     label: 'P(a listing uses a stock photo)',
-          //     answer: pStock, tol: 0.01
-          //   },
-          //   {
-          //     label: 'P(fake | stock photo)',
-          //     answer: post, tol: 0.01
-          //   }
-          // ],
-
-
-          // NEW CHANGE:
-          // Two academic multiple-choice questions.
+          // =========================================
+          // ACADEMIC QUESTIONS
+          // =========================================
 
           asks: [
 
-            // QUESTION 1: Total probability.
 
-            probability(
+            // QUESTION 1
+            // Correct answer: C. 0.4500.
 
-              qRnd,
+            mcq(
 
               'What is the probability that an online ' +
               'charger listing uses a stock photo?',
 
-              pStock
+              [
+
+                0.4000,
+
+                0.5400,
+
+                Number(pStock.toFixed(4)),
+
+                0.4900
+
+              ],
+
+              2,
+
+              probability
 
             ),
 
 
-            // QUESTION 2: Bayes' theorem.
+            // QUESTION 2
+            // Correct answer: A. 0.2000.
 
-            probability(
-
-              qRnd,
+            mcq(
 
               'Given that the online listing uses a stock ' +
               'photo, what is the probability that the ' +
               'charger is fake?',
 
-              post
+              [
+
+                Number(post.toFixed(4)),
+
+                0.0900,
+
+                0.4500,
+
+                0.2500
+
+              ],
+
+              0,
+
+              probability
 
             )
 
           ],
 
 
-          // NEW CHANGE:
-          // QUESTION 3: Final decision with Yes/No options.
-          // No separate expected-value calculation question.
+          // QUESTION 3
+          // Final financial decision.
+          // Correct answer: Yes.
 
           decision: {
 
@@ -921,23 +846,10 @@
 
             grading: 'correctness',
 
-            correctOptions:
-
-              Math.abs(net) < 1e-9
-
-                ? ['C', 'O']
-
-                : [net > 0 ? 'C' : 'O']
+            correctOptions: ['C']
 
           },
 
-
-          // OLD OPTIONS:
-          // Buy the cheap listing.
-          // Buy from the official store.
-
-
-          // NEW OPTIONS:
 
           options: [
 
