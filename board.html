@@ -7,27 +7,165 @@
 <title>Probability Studio - Instructor</title>
 
 <style>
-  body{font-family:system-ui,sans-serif;margin:0;background:#0f2a1d;color:#fff}
-  main{max-width:1100px;margin:0 auto;padding:20px}
-  .top{display:flex;justify-content:space-between;align-items:flex-start;gap:20px;flex-wrap:wrap}
+
+  body{
+    font-family:system-ui,sans-serif;
+    margin:0;
+    background:#0f2a1d;
+    color:#fff
+  }
+
+  main{
+    max-width:1100px;
+    margin:0 auto;
+    padding:20px
+  }
+
+  .top{
+    display:flex;
+    justify-content:space-between;
+    align-items:flex-start;
+    gap:20px;
+    flex-wrap:wrap
+  }
+
   h1{margin:0;font-size:2.2rem}
+
   .sub{font-size:1.4rem;opacity:.85}
-  #timer{font-size:5rem;font-weight:700;font-variant-numeric:tabular-nums}
-  #join{background:#fff;color:#000;padding:10px;border-radius:12px;text-align:center;font-size:1.1rem}
-  #join svg{width:170px;height:170px;display:block;margin:0 auto 4px}
-  table{width:100%;border-collapse:collapse;margin-top:16px;font-size:2.2rem}
-  td{padding:10px 14px;border-bottom:1px solid #ffffff30}
-  td.n{text-align:right;font-variant-numeric:tabular-nums}
-  tr:first-child td{color:#ffd54a;font-weight:700}
-  .stat{font-size:1.3rem;opacity:.85;margin-top:8px}
-  details{background:#ffffff14;border-radius:10px;padding:10px 14px;margin-top:24px}
-  summary{cursor:pointer;font-size:1.1rem}
-  .row{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin:10px 0}
-  input,select,button{font-size:1rem;padding:8px 10px;border-radius:8px;border:0}
-  button{background:#ffd54a;cursor:pointer}
+
+  #timer{
+    font-size:5rem;
+    font-weight:700;
+    font-variant-numeric:tabular-nums
+  }
+
+  #join{
+    background:#fff;
+    color:#000;
+    padding:10px;
+    border-radius:12px;
+    text-align:center;
+    font-size:1.1rem
+  }
+
+  #join svg{
+    width:170px;
+    height:170px;
+    display:block;
+    margin:0 auto 4px
+  }
+
+  table{
+    width:100%;
+    border-collapse:collapse;
+    margin-top:16px;
+    font-size:2.2rem
+  }
+
+  td{
+    padding:10px 14px;
+    border-bottom:1px solid #ffffff30
+  }
+
+  td.n{
+    text-align:right;
+    font-variant-numeric:tabular-nums
+  }
+
+  tr:first-child td{
+    color:#ffd54a;
+    font-weight:700
+  }
+
+  .stat{
+    font-size:1.3rem;
+    opacity:.85;
+    margin-top:8px
+  }
+
+  details{
+    background:#ffffff14;
+    border-radius:10px;
+    padding:10px 14px;
+    margin-top:24px
+  }
+
+  summary{
+    cursor:pointer;
+    font-size:1.1rem
+  }
+
+  .row{
+    display:flex;
+    gap:8px;
+    flex-wrap:wrap;
+    align-items:center;
+    margin:10px 0
+  }
+
+  input,select,button{
+    font-size:1rem;
+    padding:8px 10px;
+    border-radius:8px;
+    border:0
+  }
+
+  button{
+    background:#ffd54a;
+    cursor:pointer
+  }
+
   button.x{background:#ff8a80}
-  #msg{color:#ffd54a;min-height:1.4em}
-  #nameStatus{color:#ffd54a;font-size:.9rem}
+
+  #msg{
+    color:#ffd54a;
+    min-height:1.4em
+  }
+
+  #nameStatus{
+    color:#ffd54a;
+    font-size:.9rem
+  }
+
+
+  /* ========================================
+     NEW: SCROLLABLE TOP 20 LEADERBOARD
+     ======================================== */
+
+  .leaderboard-scroll{
+
+    max-height:400px;
+
+    overflow-y:auto;
+
+    margin-top:16px;
+
+    padding-right:10px;
+
+    scrollbar-width:thin;
+
+    scrollbar-color:#ffd54a #233c30;
+
+  }
+
+  .leaderboard-scroll table{
+    margin-top:0
+  }
+
+  .leaderboard-scroll::-webkit-scrollbar{
+    width:8px
+  }
+
+  .leaderboard-scroll::-webkit-scrollbar-track{
+    background:#233c30;
+    border-radius:10px
+  }
+
+  .leaderboard-scroll::-webkit-scrollbar-thumb{
+    background:#ffd54a;
+    border-radius:10px
+  }
+
 </style>
 
 </head>
@@ -60,12 +198,38 @@
 
   </div>
 
+
   <div class="stat" id="stat"></div>
 
+
+  <!-- OLD LEADERBOARD:
   <table id="top5"></table>
+  -->
+
+
+  <!-- NEW: SCROLLABLE TOP 20 LEADERBOARD -->
+
+  <div class="stat">
+    Holiday Dollar Leaderboard — Top 20
+  </div>
+
+  <div
+    class="leaderboard-scroll"
+    id="leaderboardScroll"
+    tabindex="0"
+    role="region"
+    aria-label="Top 20 leaderboard"
+  >
+
+    <table id="top5"></table>
+
+  </div>
+
 
   <div class="stat" id="net"></div>
 
+
+  <!-- ORIGINAL INSTRUCTOR CONTROLS -->
 
   <details open>
 
@@ -97,6 +261,7 @@
 
       </label>
 
+
       <label>
 
         Session code
@@ -104,6 +269,7 @@
         <input id="code" size="8" value="XMAS">
 
       </label>
+
 
       <label>
 
@@ -145,9 +311,8 @@
 
     </div>
 
-    <div id="msg"></div>
 
-    <!-- NEW: Student name connection status -->
+    <div id="msg"></div>
 
     <div id="nameStatus"></div>
 
@@ -159,16 +324,14 @@
 <!-- ORIGINAL SCRIPT DEPENDENCIES -->
 
 <script src="config.js?v=3"></script>
+
 <script src="engine.js?v=3"></script>
+
 <script src="day1.js?v=3"></script>
+
 <script src="day2.js?v=3"></script>
+
 <script src="day3.js?v=3"></script>
-
-<!-- OLD:
-<script src="api.js?v=3"></script>
--->
-
-<!-- NEW: Updated API for student names -->
 
 <script src="api.js?v=5"></script>
 
@@ -183,23 +346,35 @@ const money = n =>
   'H$' + Math.round(n).toLocaleString('en-US');
 
 
+// =========================================
 // ORIGINAL DEPENDENCY CHECK
+// =========================================
 
 const ready =
+
   typeof Engine !== 'undefined' &&
+
   typeof Engine.cumulative === 'function' &&
+
   typeof API !== 'undefined' &&
+
   typeof API.mine === 'function' &&
+
   typeof GAMES !== 'undefined' &&
+
   [1, 2, 3].every(g => GAMES[g]);
 
 
 function fatal() {
 
   document.body.innerHTML =
+
     '<div style="font-family:system-ui;max-width:560px;margin:30px auto;padding:16px;background:#fff;color:#000;border-radius:12px">' +
+
     '<h2 style="color:#b00020">Some files are out of date</h2>' +
+
     '<p>Upload ALL of these to GitHub: engine.js, api.js, day1.js, day2.js, day3.js, index.html, board.html. ' +
+
     'Then reload this page with Ctrl+Shift+R (Cmd+Shift+R on a Mac).</p></div>';
 
 }
@@ -208,18 +383,31 @@ function fatal() {
 window.addEventListener('error', e => {
 
   const d =
+
     document.getElementById('dbg') ||
+
     document.body.appendChild(
+
       Object.assign(
+
         document.createElement('div'),
+
         {
+
           id: 'dbg',
+
           style:
+
             'position:fixed;bottom:0;left:0;right:0;' +
+
             'background:#b00020;color:#fff;' +
+
             'padding:6px;font:12px system-ui'
+
         }
+
       )
+
     );
 
   d.textContent = 'Error: ' + e.message;
@@ -255,7 +443,14 @@ let lastQr = '';
 let dayInitialized = false;
 
 
-// NEW CHANGE: RETRIEVE STUDENT NAMES
+// NEW: Avoid unnecessary leaderboard redraws.
+
+let lastLeaderboardHTML = null;
+
+
+// =========================================
+// RETRIEVE STUDENT NAMES
+// =========================================
 
 let studentNames = new Map();
 
@@ -267,6 +462,7 @@ let loadedPass = '';
 async function loadNames() {
 
   if (loadingNames) return;
+
 
   const pass = $('pass').value;
 
@@ -281,6 +477,7 @@ async function loadNames() {
     loadedPass = '';
 
     $('nameStatus').textContent =
+
       'Enter instructor passcode to display student names.';
 
     if (st) draw();
@@ -290,8 +487,8 @@ async function loadNames() {
   }
 
 
-  // Remove previously loaded names if the
-  // instructor changes the passcode.
+  // Remove previously loaded names if
+  // the instructor changes the passcode.
 
   if (pass !== loadedPass) {
 
@@ -300,11 +497,10 @@ async function loadNames() {
   }
 
 
-  // Check whether api.js contains the new function.
-
   if (typeof API.studentNames !== 'function') {
 
     $('nameStatus').textContent =
+
       'Update api.js: studentNames() is missing.';
 
     return;
@@ -342,6 +538,7 @@ async function loadNames() {
 
 
     $('nameStatus').textContent =
+
       studentNames.size + ' student names loaded.';
 
 
@@ -354,14 +551,21 @@ async function loadNames() {
 
     loadedPass = '';
 
+
     $('nameStatus').textContent =
+
       /passcode/i.test(e.message || '')
+
         ? 'Wrong passcode for student names.'
+
         : 'Could not retrieve student names. Check API and Supabase.';
+
 
     console.error('Student name error:', e);
 
+
     if (st) draw();
+
 
   } finally {
 
@@ -372,7 +576,9 @@ async function loadNames() {
 }
 
 
-// NEW: Display name instead of OU ID.
+// =========================================
+// DISPLAY STUDENT NAME INSTEAD OF OU ID
+// =========================================
 
 function displayName(id) {
 
@@ -383,7 +589,9 @@ function displayName(id) {
 }
 
 
+// =========================================
 // ORIGINAL TIMER LOGIC
+// =========================================
 
 const isOpen = () =>
 
@@ -407,17 +615,24 @@ const upTo = () =>
   );
 
 
+// =========================================
 // ORIGINAL LEADERBOARD CALCULATION
+// =========================================
 
 function standings() {
 
   const by = {};
 
+
   rows.forEach(a =>
+
     (by[a.student] = by[a.student] || []).push(a)
+
   );
 
+
   const u = upTo();
+
 
   return Object.keys(by)
 
@@ -426,10 +641,15 @@ function standings() {
       s,
 
       bal: Engine.cumulative(
+
         s,
+
         by[s],
+
         st.game,
+
         u
+
       )
 
     }))
@@ -447,11 +667,14 @@ function standings() {
 }
 
 
-// ORIGINAL DASHBOARD DISPLAY
+// =========================================
+// DASHBOARD DISPLAY
+// =========================================
 
 function draw() {
 
   if (!st) return;
+
 
   const G = GAMES[st.game];
 
@@ -534,19 +757,38 @@ function draw() {
 
 
   // =======================================
-  // NEW CHANGE: DISPLAY STUDENT NAME
+  // OLD LEADERBOARD
   // =======================================
 
-  // OLD:
-  // <td>${esc(p.s)}</td>
-  //
-  // NEW:
-  // <td>${esc(displayName(p.s))}</td>
-
-
+  /*
   $('top5').innerHTML = list
-
     .slice(0, 5)
+    .map((p, i) =>
+      `<tr>
+        <td>${i + 1}</td>
+        <td>${esc(displayName(p.s))}</td>
+        <td class="n">${money(p.bal)}</td>
+      </tr>`
+    )
+    .join('');
+  */
+
+
+  // =======================================
+  // NEW: TOP 20 SCROLLABLE LEADERBOARD
+  // =======================================
+
+  const scroll = $('leaderboardScroll');
+
+
+  // Remember current scroll position.
+
+  const position = scroll.scrollTop;
+
+
+  const leaderboardHTML = list
+
+    .slice(0, 20)
 
     .map((p, i) =>
 
@@ -565,7 +807,23 @@ function draw() {
     .join('');
 
 
-  // Initialize dropdown to the active day.
+  // Update only when leaderboard changes.
+
+  if (lastLeaderboardHTML !== leaderboardHTML) {
+
+    lastLeaderboardHTML = leaderboardHTML;
+
+    $('top5').innerHTML = leaderboardHTML;
+
+
+    // Restore scrolling position.
+
+    scroll.scrollTop = position;
+
+  }
+
+
+  // Initialize dropdown to active day.
 
   if (!dayInitialized) {
 
@@ -580,7 +838,9 @@ function draw() {
 }
 
 
+// =========================================
 // ORIGINAL ANSWER RETRIEVAL
+// =========================================
 
 async function loadRows() {
 
@@ -589,7 +849,9 @@ async function loadRows() {
 }
 
 
+// =========================================
 // ORIGINAL DATABASE POLLING
+// =========================================
 
 async function poll() {
 
@@ -599,29 +861,37 @@ async function poll() {
 
     rows = await loadRows();
 
+
     $('net').textContent = '';
+
 
     draw();
 
 
-    // NEW: Retrieve student names separately.
-    // Name retrieval will not block the game dashboard.
+    // Retrieve student names separately.
 
     loadNames();
+
 
   } catch (e) {
 
     $('net').textContent =
+
       '⚠ connection problem, retrying…';
 
   }
+
+
+  // Refresh every five seconds.
 
   setTimeout(poll, 5000);
 
 }
 
 
+// =========================================
 // ORIGINAL COUNTDOWN TIMER
+// =========================================
 
 let wasOpen = false;
 
@@ -630,7 +900,9 @@ setInterval(() => {
 
   if (!st) return;
 
+
   const open = isOpen();
+
 
   const s = open
 
@@ -664,7 +936,9 @@ setInterval(() => {
 
   }
 
+
   wasOpen = open;
+
 
 }, 500);
 
@@ -676,6 +950,7 @@ setInterval(() => {
 async function control(round, secs) {
 
   $('msg').textContent = '';
+
 
   try {
 
@@ -696,15 +971,17 @@ async function control(round, secs) {
 
     $('msg').textContent = 'OK';
 
+
     st = await API.state();
 
     rows = await loadRows();
 
+
     draw();
 
-    // NEW: Refresh names after instructor action.
 
     loadNames();
+
 
   } catch (e) {
 
@@ -742,14 +1019,18 @@ document.querySelectorAll(
 });
 
 
+// =========================================
 // ORIGINAL CLOSE GAME BUTTON
+// =========================================
 
 $('closeNow').onclick = () =>
 
   control(st ? st.round : 0, 0);
 
 
+// =========================================
 // ORIGINAL LOBBY BUTTON
+// =========================================
 
 $('lobby').onclick = () =>
 
@@ -757,7 +1038,7 @@ $('lobby').onclick = () =>
 
 
 // =========================================
-// DAY DROPDOWN FUNCTIONALITY
+// ORIGINAL DAY DROPDOWN FUNCTIONALITY
 // =========================================
 
 $('game').onchange = async () => {
@@ -765,6 +1046,7 @@ $('game').onchange = async () => {
   if (!st) {
 
     $('msg').textContent =
+
       'Game is still loading. Please try again.';
 
     return;
@@ -787,9 +1069,12 @@ $('game').onchange = async () => {
   if (!$('pass').value.trim()) {
 
     $('msg').textContent =
+
       'Enter the instructor passcode first.';
 
+
     $('game').value = String(previousDay);
+
 
     return;
 
@@ -834,6 +1119,7 @@ $('game').onchange = async () => {
 
     await control(0, 0);
 
+
   } finally {
 
     $('game').value = String(st.game);
@@ -855,7 +1141,11 @@ $('csv').onclick = () => {
 
   if (!st) return;
 
+
+  // Includes ALL students, not only Top 20.
+
   const list = standings();
+
 
   const top = list.length ? list[0].bal : 1;
 
@@ -899,13 +1189,14 @@ $('csv').onclick = () => {
 
   a.download = 'day' + st.game + '_scores.csv';
 
+
   a.click();
 
 };
 
 
 // =========================================
-// NEW: LOAD NAMES WHEN PASSCODE IS ENTERED
+// LOAD NAMES WHEN PASSCODE IS ENTERED
 // =========================================
 
 $('pass').addEventListener('input', () => {
@@ -913,6 +1204,7 @@ $('pass').addEventListener('input', () => {
   studentNames.clear();
 
   loadedPass = '';
+
 
   if (st) draw();
 
@@ -935,6 +1227,7 @@ $('pass').addEventListener('keydown', e => {
 
 // =========================================
 // APPLICATION INITIALIZATION
+// =========================================
 
 if (!ready) {
 
