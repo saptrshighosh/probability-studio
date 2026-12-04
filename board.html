@@ -4,7 +4,9 @@
 <head>
 
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
+
+<meta name="viewport"
+      content="width=device-width,initial-scale=1">
 
 <title>Probability Studio - Instructor</title>
 
@@ -78,6 +80,7 @@
   td.n {
     text-align: right;
     font-variant-numeric: tabular-nums;
+    white-space: nowrap;
   }
 
   tr:first-child td {
@@ -127,6 +130,11 @@
     background: #ff8a80;
   }
 
+  button:disabled {
+    opacity: .6;
+    cursor: default;
+  }
+
   #msg {
     color: #ffd54a;
     min-height: 1.4em;
@@ -135,6 +143,18 @@
   #nameStatus {
     color: #ffd54a;
     font-size: .9rem;
+  }
+
+  #engineStatus {
+    font-size: .85rem;
+    color: #a8d5ba;
+    margin-top: 6px;
+  }
+
+  #scoringStatus {
+    font-size: 1rem;
+    color: #a8d5ba;
+    margin-top: 8px;
   }
 
 
@@ -177,32 +197,37 @@
 
 <main>
 
-  <!-- ====================================
-       TITLE, TIMER AND QR CODE
-       ==================================== -->
+  <!-- TITLE, TIMER AND QR CODE -->
 
   <div class="top">
 
     <div>
 
       <h1>
+
         🎄 <span id="gname">Probability Studio</span>
+
       </h1>
 
       <div class="sub" id="rinfo">
+
         Loading…
+
       </div>
 
       <div id="timer"></div>
 
     </div>
 
+
     <div id="join">
 
       <div id="qr"></div>
 
       <div>
+
         Code: <b id="codeShow"></b>
+
       </div>
 
     </div>
@@ -210,16 +235,17 @@
   </div>
 
 
-  <!-- ====================================
-       PLAYER STATISTICS
-       ==================================== -->
+  <!-- PLAYER STATISTICS -->
 
   <div class="stat" id="stat"></div>
 
 
-  <!-- ====================================
-       SCROLLABLE TOP 20 LEADERBOARD
-       ==================================== -->
+  <!-- CURRENT SCORING SYSTEM -->
+
+  <div id="scoringStatus"></div>
+
+
+  <!-- TOP 20 LEADERBOARD -->
 
   <div class="stat">
 
@@ -227,12 +253,19 @@
 
   </div>
 
+
   <div
+
     class="leaderboard-scroll"
+
     id="leaderboardScroll"
+
     tabindex="0"
+
     role="region"
+
     aria-label="Top 20 leaderboard"
+
   >
 
     <table id="top5"></table>
@@ -243,9 +276,7 @@
   <div class="stat" id="net"></div>
 
 
-  <!-- ====================================
-       INSTRUCTOR CONTROLS
-       ==================================== -->
+  <!-- INSTRUCTOR CONTROLS -->
 
   <details open>
 
@@ -255,13 +286,19 @@
 
     </summary>
 
+
     <div class="row">
 
       <input
+
         id="pass"
+
         type="password"
+
         placeholder="Instructor passcode"
+
       >
+
 
       <label>
 
@@ -270,15 +307,21 @@
         <select id="game">
 
           <option value="1">
+
             Day 1 (Dec 2)
+
           </option>
 
           <option value="2">
+
             Day 2 (Dec 4)
+
           </option>
 
           <option value="3">
+
             Day 3 (Dec 7)
+
           </option>
 
         </select>
@@ -291,9 +334,13 @@
         Session code
 
         <input
+
           id="code"
+
           size="8"
+
           value="XMAS"
+
         >
 
       </label>
@@ -304,12 +351,19 @@
         Minutes per game
 
         <input
+
           id="mins"
+
           type="number"
+
           value="10"
+
           min="1"
+
           max="30"
+
           style="width:70px"
+
         >
 
       </label>
@@ -320,27 +374,39 @@
     <div class="row">
 
       <button data-r="1">
+
         Open game 1
+
       </button>
 
       <button data-r="2">
+
         Open game 2
+
       </button>
 
       <button data-r="3">
+
         Open game 3
+
       </button>
 
       <button class="x" id="closeNow">
+
         Close game now
+
       </button>
 
       <button id="lobby">
+
         Back to lobby
+
       </button>
 
       <button id="csv">
+
         Download CSV for Canvas
+
       </button>
 
     </div>
@@ -350,22 +416,26 @@
 
     <div id="nameStatus"></div>
 
+    <div id="engineStatus"></div>
+
+
   </details>
 
 </main>
 
 
 <!-- ======================================
-     UPDATED SCRIPT DEPENDENCIES
+     SCRIPT DEPENDENCIES
+     IMPORTANT: VERSION 11
      ====================================== -->
 
 <script src="config.js?v=3"></script>
 
-<script src="engine.js?v=10"></script>
+<script src="engine.js?v=11"></script>
 
 <script src="day1.js?v=4"></script>
 
-<script src="day2.js?v=10"></script>
+<script src="day2.js?v=11"></script>
 
 <script src="day3.js?v=3"></script>
 
@@ -376,23 +446,47 @@
 
 <script>
 
+
 // =========================================
 // BASIC HELPERS
 // =========================================
 
 const $ = id => document.getElementById(id);
 
+
 const money = n =>
+
   'H$' + Math.round(n).toLocaleString('en-US');
 
 
+const esc = s => String(s).replace(
+
+  /[&<>"]/g,
+
+  c => ({
+
+    '&': '&amp;',
+
+    '<': '&lt;',
+
+    '>': '&gt;',
+
+    '"': '&quot;'
+
+  }[c])
+
+);
+
+
 // =========================================
-// DEPENDENCY CHECK
+// CHECK ENGINE VERSION
 // =========================================
 
 const ready =
 
   typeof Engine !== 'undefined' &&
+
+  Engine.VERSION === '11' &&
 
   typeof Engine.cumulative === 'function' &&
 
@@ -411,11 +505,13 @@ function fatal() {
 
     '<div style="font-family:system-ui;max-width:560px;margin:30px auto;padding:16px;background:#fff;color:#000;border-radius:12px">' +
 
-    '<h2 style="color:#b00020">Some files are out of date</h2>' +
+    '<h2 style="color:#b00020">Files are out of date</h2>' +
 
-    '<p>Upload ALL of these to GitHub: engine.js, api.js, day1.js, day2.js, day3.js, index.html, board.html.</p>' +
+    '<p>This instructor board requires Engine Version 11 and all game files.</p>' +
 
-    '<p>Then reload this page with Ctrl+Shift+R (Cmd+Shift+R on a Mac).</p>' +
+    '<p>Save your updated files, commit and push to GitHub.</p>' +
+
+    '<p>Then refresh using Command + Shift + R on Mac.</p>' +
 
     '</div>';
 
@@ -463,29 +559,6 @@ window.addEventListener('error', e => {
 
 
 // =========================================
-// ESCAPE HTML
-// =========================================
-
-const esc = s => String(s).replace(
-
-  /[&<>"]/g,
-
-  c => ({
-
-    '&': '&amp;',
-
-    '<': '&lt;',
-
-    '>': '&gt;',
-
-    '"': '&quot;'
-
-  }[c])
-
-);
-
-
-// =========================================
 // GAME VARIABLES
 // =========================================
 
@@ -499,17 +572,18 @@ let dayInitialized = false;
 
 let lastLeaderboardHTML = null;
 
-
-// =========================================
-// RETRIEVE STUDENT NAMES
-// =========================================
-
 let studentNames = new Map();
 
 let loadingNames = false;
 
 let loadedPass = '';
 
+let controlBusy = false;
+
+
+// =========================================
+// RETRIEVE STUDENT NAMES
+// =========================================
 
 async function loadNames() {
 
@@ -519,18 +593,17 @@ async function loadNames() {
   const pass = $('pass').value;
 
 
-  // Student names remain private until
-  // the instructor enters the passcode.
-
   if (!pass) {
 
     studentNames.clear();
 
     loadedPass = '';
 
+
     $('nameStatus').textContent =
 
       'Enter instructor passcode to display student names.';
+
 
     if (st) draw();
 
@@ -539,16 +612,12 @@ async function loadNames() {
   }
 
 
-  // Clear names if the passcode changes.
-
   if (pass !== loadedPass) {
 
     studentNames.clear();
 
   }
 
-
-  // Check API compatibility.
 
   if (typeof API.studentNames !== 'function') {
 
@@ -566,25 +635,51 @@ async function loadNames() {
 
   try {
 
+
     const names = await API.studentNames(pass);
 
 
-    // Ignore old requests if the passcode changed.
+    // Ignore responses if passcode changed.
 
     if ($('pass').value !== pass) return;
 
 
-    studentNames = new Map(
+    // Map each OU ID to the registered full name.
 
-      names.map(n => [
+    studentNames = new Map();
 
-        String(n.ou_id),
 
-        n.student_name
+    for (const n of names) {
 
-      ])
 
-    );
+      const id = String(n.ou_id).trim();
+
+
+      const name = String(
+
+        n.student_name || ''
+
+      ).trim();
+
+
+      // Reject blank names and names that
+      // are actually a 9-digit OU ID.
+
+      if (
+
+        name &&
+
+        name !== id &&
+
+        !/^[0-9]{9}$/.test(name)
+
+      ) {
+
+        studentNames.set(id, name);
+
+      }
+
+    }
 
 
     loadedPass = pass;
@@ -600,6 +695,10 @@ async function loadNames() {
 
   } catch (e) {
 
+
+    if ($('pass').value !== pass) return;
+
+
     studentNames.clear();
 
     loadedPass = '';
@@ -611,7 +710,7 @@ async function loadNames() {
 
         ? 'Wrong passcode for student names.'
 
-        : 'Could not retrieve student names. Check API and Supabase.';
+        : 'Could not retrieve student names.';
 
 
     console.error('Student name error:', e);
@@ -630,20 +729,36 @@ async function loadNames() {
 
 
 // =========================================
-// DISPLAY STUDENT NAME INSTEAD OF OU ID
+// DISPLAY STUDENT NAME — NOT OU ID
 // =========================================
 
 function displayName(id) {
 
-  return studentNames.get(String(id)) ||
 
-    'Player *****' + String(id).slice(-4);
+  const key = String(id).trim();
+
+
+  const name = studentNames.get(key);
+
+
+  // Use registered student name if available.
+
+  if (name) {
+
+    return name;
+
+  }
+
+
+  // Never expose a full OU ID on leaderboard.
+
+  return 'Player *****' + key.slice(-4);
 
 }
 
 
 // =========================================
-// GAME TIMER LOGIC
+// TIMER LOGIC
 // =========================================
 
 const isOpen = () =>
@@ -663,11 +778,13 @@ const isOpen = () =>
 
 const upTo = () => {
 
+
   if (!st || Number(st.round) === 0) {
 
     return 0;
 
   }
+
 
   return isOpen()
 
@@ -679,10 +796,11 @@ const upTo = () => {
 
 
 // =========================================
-// LEADERBOARD CALCULATION
+// CALCULATE LEADERBOARD
 // =========================================
 
 function standings() {
+
 
   if (!st) return [];
 
@@ -692,6 +810,7 @@ function standings() {
 
   rows.forEach(a => {
 
+
     if (Number(a.game) !== Number(st.game)) {
 
       return;
@@ -699,7 +818,8 @@ function standings() {
     }
 
 
-    const id = String(a.student);
+    const id = String(a.student).trim();
+
 
     (by[id] = by[id] || []).push(a);
 
@@ -713,14 +833,11 @@ function standings() {
 
     .map(s => ({
 
+
       s,
 
-      // Uses updated engine.js automatically.
-      //
-      // Day 1: original bonus scoring.
-      // Day 2: deduction-only scoring.
-      //
-      // Correct Day 2 answers maintain the balance.
+
+      // Uses the updated deduction-only engine.
 
       bal: Engine.cumulative(
 
@@ -733,6 +850,7 @@ function standings() {
         u
 
       )
+
 
     }))
 
@@ -755,10 +873,12 @@ function standings() {
 
 function draw() {
 
+
   if (!st) return;
 
 
   const G = GAMES[st.game];
+
 
   const list = standings();
 
@@ -787,6 +907,28 @@ function draw() {
 
 
   // =======================================
+  // DISPLAY ACTIVE SCORING RULE
+  // =======================================
+
+  $('scoringStatus').textContent =
+
+    Number(st.game) === 2
+
+      ? 'Starting balance: H$1,000,000 · Correct answers maintain balance · Incorrect answers deduct money'
+
+      : Number(st.game) === 3
+
+        ? 'Deduction-only scoring'
+
+        : 'Original Day 1 scoring';
+
+
+  $('engineStatus').textContent =
+
+    'Engine Version ' + Engine.VERSION + ' loaded successfully.';
+
+
+  // =======================================
   // QR CODE
   // =======================================
 
@@ -809,12 +951,15 @@ function draw() {
 
   ) {
 
+
     lastQr = url;
 
 
     const q = qrcode(0, 'M');
 
+
     q.addData(url);
+
 
     q.make();
 
@@ -827,10 +972,11 @@ function draw() {
 
 
   // =======================================
-  // COUNT STUDENT SUBMISSIONS
+  // COUNT UNIQUE STUDENT SUBMISSIONS
   // =======================================
 
   const answered = new Set(
+
 
     rows
 
@@ -843,6 +989,7 @@ function draw() {
       )
 
       .map(a => String(a.student))
+
 
   ).size;
 
@@ -857,13 +1004,11 @@ function draw() {
 
 
   // =======================================
-  // SCROLLABLE TOP 20 LEADERBOARD
+  // TOP 20 SCROLLABLE LEADERBOARD
   // =======================================
 
   const scroll = $('leaderboardScroll');
 
-
-  // Preserve the current scroll position.
 
   const position = scroll.scrollTop;
 
@@ -873,6 +1018,7 @@ function draw() {
     .slice(0, 20)
 
     .map((p, i) =>
+
 
       `<tr>
 
@@ -884,22 +1030,20 @@ function draw() {
 
       </tr>`
 
+
     )
 
     .join('');
 
 
-  // Redraw only if the leaderboard changed.
-
   if (lastLeaderboardHTML !== leaderboardHTML) {
+
 
     lastLeaderboardHTML = leaderboardHTML;
 
 
     $('top5').innerHTML = leaderboardHTML;
 
-
-    // Restore the previous scroll position.
 
     scroll.scrollTop = position;
 
@@ -912,9 +1056,12 @@ function draw() {
 
   if (!dayInitialized) {
 
+
     $('game').value = String(st.game);
 
+
     $('code').value = st.code;
+
 
     dayInitialized = true;
 
@@ -940,25 +1087,47 @@ async function loadRows() {
 
 async function poll() {
 
+
   try {
 
-    st = await API.state();
 
-    rows = await loadRows();
-
-
-    $('net').textContent = '';
+    if (!controlBusy) {
 
 
-    draw();
+      const currentState = await API.state();
 
 
-    // Retrieve names separately.
+      const currentRows = await API.answers(
 
-    loadNames();
+        currentState.game
+
+      );
+
+
+      if (!controlBusy) {
+
+
+        st = currentState;
+
+
+        rows = currentRows;
+
+
+        $('net').textContent = '';
+
+
+        draw();
+
+
+        loadNames();
+
+      }
+
+    }
 
 
   } catch (e) {
+
 
     $('net').textContent =
 
@@ -967,12 +1136,13 @@ async function poll() {
 
     console.error('Connection problem:', e);
 
+
+  } finally {
+
+
+    setTimeout(poll, 5000);
+
   }
-
-
-  // Automatically refresh every 5 seconds.
-
-  setTimeout(poll, 5000);
 
 }
 
@@ -985,6 +1155,7 @@ let wasOpen = false;
 
 
 setInterval(() => {
+
 
   if (!st) return;
 
@@ -1026,9 +1197,8 @@ setInterval(() => {
     : '';
 
 
-  // Recalculate balances when the game closes.
-
   if (wasOpen && !open) {
+
 
     draw();
 
@@ -1047,16 +1217,24 @@ setInterval(() => {
 
 async function control(round, secs) {
 
+
+  if (controlBusy) return;
+
+
+  controlBusy = true;
+
+
   $('msg').textContent = '';
 
 
   try {
 
+
     await API.setRound(
 
       $('pass').value,
 
-      +$('game').value,
+      Number($('game').value),
 
       round,
 
@@ -1072,18 +1250,18 @@ async function control(round, secs) {
 
     st = await API.state();
 
+
     rows = await loadRows();
 
 
     draw();
 
 
-    // Refresh student names.
-
     loadNames();
 
 
   } catch (e) {
+
 
     $('msg').textContent =
 
@@ -1094,7 +1272,13 @@ async function control(round, secs) {
         : 'Could not reach the server.';
 
 
-    console.error('Instructor control error:', e);
+    console.error('Instructor error:', e);
+
+
+  } finally {
+
+
+    controlBusy = false;
 
   }
 
@@ -1111,11 +1295,12 @@ document.querySelectorAll(
 
 ).forEach(b => {
 
+
   b.onclick = () => control(
 
-    +b.dataset.r,
+    Number(b.dataset.r),
 
-    Math.round(+$('mins').value * 60)
+    Math.round(Number($('mins').value) * 60)
 
   );
 
@@ -1123,10 +1308,11 @@ document.querySelectorAll(
 
 
 // =========================================
-// CLOSE GAME BUTTON
+// CLOSE GAME
 // =========================================
 
 $('closeNow').onclick = () =>
+
 
   control(
 
@@ -1147,16 +1333,19 @@ $('lobby').onclick = () =>
 
 
 // =========================================
-// DAY DROPDOWN FUNCTIONALITY
+// SWITCH DAY
 // =========================================
 
 $('game').onchange = async () => {
 
+
   if (!st) {
+
 
     $('msg').textContent =
 
       'Game is still loading. Please try again.';
+
 
     return;
 
@@ -1164,6 +1353,7 @@ $('game').onchange = async () => {
 
 
   const selectedDay = Number($('game').value);
+
 
   const previousDay = Number(st.game);
 
@@ -1177,12 +1367,14 @@ $('game').onchange = async () => {
 
   if (!$('pass').value.trim()) {
 
+
     $('msg').textContent =
 
       'Enter the instructor passcode first.';
 
 
     $('game').value = String(previousDay);
+
 
     return;
 
@@ -1191,7 +1383,9 @@ $('game').onchange = async () => {
 
   const confirmed = confirm(
 
+
     'Switch to Day ' + selectedDay + ' lobby?' +
+
 
     (isOpen()
 
@@ -1199,12 +1393,15 @@ $('game').onchange = async () => {
 
       : '')
 
+
   );
 
 
   if (!confirmed) {
 
+
     $('game').value = String(previousDay);
+
 
     return;
 
@@ -1220,19 +1417,24 @@ $('game').onchange = async () => {
 
   $('game').disabled = true;
 
+
   buttons.forEach(b => b.disabled = true);
 
 
   try {
+
 
     await control(0, 0);
 
 
   } finally {
 
+
     $('game').value = String(st.game);
 
+
     $('game').disabled = false;
+
 
     buttons.forEach(b => b.disabled = false);
 
@@ -1247,11 +1449,11 @@ $('game').onchange = async () => {
 
 $('csv').onclick = () => {
 
+
   if (!st) return;
 
 
-  // Download ALL students.
-  // Not restricted to the Top 20.
+  // Export ALL students, not just Top 20.
 
   const list = standings();
 
@@ -1265,21 +1467,30 @@ $('csv').onclick = () => {
 
   const lines = [
 
+
     'Login ID,Day,Balance,Points (%)'
+
 
   ].concat(
 
+
     list.map(p => [
+
 
       p.s,
 
+
       st.game,
+
 
       p.bal,
 
+
       Math.round(1000 * p.bal / top) / 10
 
+
     ].join(','))
+
 
   );
 
@@ -1289,13 +1500,18 @@ $('csv').onclick = () => {
 
   const url = URL.createObjectURL(
 
+
     new Blob(
+
 
       [lines.join('\n')],
 
+
       { type: 'text/csv' }
 
+
     )
+
 
   );
 
@@ -1313,7 +1529,9 @@ $('csv').onclick = () => {
 
   setTimeout(() => {
 
+
     URL.revokeObjectURL(url);
+
 
   }, 1000);
 
@@ -1321,12 +1539,14 @@ $('csv').onclick = () => {
 
 
 // =========================================
-// LOAD NAMES WHEN PASSCODE IS ENTERED
+// REFRESH NAMES WHEN PASSCODE IS ENTERED
 // =========================================
 
 $('pass').addEventListener('input', () => {
 
+
   studentNames.clear();
+
 
   loadedPass = '';
 
@@ -1341,7 +1561,9 @@ $('pass').addEventListener('change', loadNames);
 
 $('pass').addEventListener('keydown', e => {
 
+
   if (e.key === 'Enter') {
+
 
     loadNames();
 
@@ -1356,13 +1578,17 @@ $('pass').addEventListener('keydown', e => {
 
 if (!ready) {
 
+
   fatal();
 
+
 } else {
+
 
   poll();
 
 }
+
 
 </script>
 
