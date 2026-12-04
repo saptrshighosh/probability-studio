@@ -1,5 +1,6 @@
 <!doctype html>
 <html lang="en">
+
 <head>
 
 <meta charset="utf-8">
@@ -9,164 +10,197 @@
 
 <style>
 
-  body{
-    font-family:system-ui,sans-serif;
-    margin:0;
-    background:#f4f6f8;
-    color:#1b2430
+  body {
+    font-family: system-ui, sans-serif;
+    margin: 0;
+    background: #f4f6f8;
+    color: #1b2430;
   }
 
-  main{
-    max-width:560px;
-    margin:0 auto;
-    padding:16px
+  main {
+    max-width: 560px;
+    margin: 0 auto;
+    padding: 16px;
   }
 
-  .card{
-    background:#fff;
-    border-radius:12px;
-    padding:16px;
-    margin:12px 0;
-    box-shadow:0 1px 4px #0002
+  .card {
+    background: #fff;
+    border-radius: 12px;
+    padding: 16px;
+    margin: 12px 0;
+    box-shadow: 0 1px 4px #0002;
   }
 
-  h1{font-size:1.4rem;margin:8px 0}
-  h2{font-size:1.1rem;margin:0 0 8px}
-
-  label{
-    display:block;
-    margin:10px 0 4px;
-    font-weight:600
+  h1 {
+    font-size: 1.4rem;
+    margin: 8px 0;
   }
 
-  input[type=text],input:not([type]){
-    width:100%;
-    box-sizing:border-box;
-    padding:10px;
-    font-size:1rem;
-    border:1px solid #9aa5b1;
-    border-radius:8px
+  h2 {
+    font-size: 1.1rem;
+    margin: 0 0 8px;
   }
 
-  .opt{
-    display:flex;
-    gap:10px;
-    align-items:center;
-    padding:12px;
-    border:2px solid #cfd6dd;
-    border-radius:10px;
-    margin:8px 0;
-    font-size:1.05rem
+  label {
+    display: block;
+    margin: 10px 0 4px;
+    font-weight: 600;
   }
 
-  .opt input{
-    width:20px;
-    height:20px;
-    flex-shrink:0
+  input[type=text],
+  input:not([type]) {
+    width: 100%;
+    box-sizing: border-box;
+    padding: 10px;
+    font-size: 1rem;
+    border: 1px solid #9aa5b1;
+    border-radius: 8px;
   }
 
-  .opt:has(input:checked){
-    border-color:#0b6b3a;
-    background:#edf7f0
+  .opt {
+    display: flex;
+    gap: 10px;
+    align-items: center;
+    padding: 12px;
+    border: 2px solid #cfd6dd;
+    border-radius: 10px;
+    margin: 8px 0;
+    font-size: 1.05rem;
+    cursor: pointer;
   }
 
-  button{
-    width:100%;
-    padding:14px;
-    font-size:1.1rem;
-    border:0;
-    border-radius:10px;
-    background:#0b6b3a;
-    color:#fff;
-    margin-top:12px;
-    cursor:pointer
+  .opt input {
+    width: 20px;
+    height: 20px;
+    flex-shrink: 0;
   }
 
-  button:disabled{
-    background:#8aa
+  .opt:has(input:checked) {
+    background: #e9f5ec;
+    border-color: #0b6b3a;
   }
 
-  .bar{
-    display:flex;
-    justify-content:space-between;
-    align-items:center;
-    gap:10px;
-    font-weight:600
+  button {
+    width: 100%;
+    padding: 14px;
+    font-size: 1.1rem;
+    border: 0;
+    border-radius: 10px;
+    background: #0b6b3a;
+    color: #fff;
+    margin-top: 12px;
+    cursor: pointer;
   }
 
-  #timer{
-    font-size:1.6rem;
-    font-variant-numeric:tabular-nums
+  button:disabled {
+    background: #8aa;
+    cursor: default;
   }
 
-  .err{color:#b00020}
-  .good{color:#0b6b3a}
-  .muted{color:#5b6773;font-size:.9rem}
-
-  table{
-    width:100%;
-    border-collapse:collapse
+  .bar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
+    font-weight: 600;
   }
 
-  td{
-    padding:4px 0
+  #timer {
+    font-size: 1.6rem;
+    font-variant-numeric: tabular-nums;
   }
 
-  .what{
-    font-size:1.05rem;
-    font-weight:600
+  .err {
+    color: #b00020;
   }
 
-  ul.facts{
-    padding-left:20px;
-    margin:8px 0
+  .good {
+    color: #0b6b3a;
   }
 
-  ul.facts li{
-    margin:6px 0;
-    line-height:1.4
+  .muted {
+    color: #5b6773;
+    font-size: .9rem;
   }
 
-  .hint{
-    background:#fff8e1;
-    border-left:4px solid #f2b705;
-    padding:14px;
-    border-radius:6px;
-    line-height:1.6
+  table {
+    width: 100%;
+    border-collapse: collapse;
   }
 
-  .question{
-    margin-top:20px;
-    padding-top:12px;
-    border-top:1px solid #dce2e7
+  td {
+    padding: 6px 0;
   }
 
-  .logout{
-    width:auto;
-    padding:7px 12px;
-    font-size:.85rem;
-    background:#5b6773;
-    margin:0
+  .what {
+    font-size: 1.05rem;
+    font-weight: 600;
   }
 
-  /* NEW CHANGE: Detailed solution styling */
-
-  .solution{
-    background:#fff8e1;
-    border-left:4px solid #f2b705;
-    padding:16px;
-    border-radius:8px;
-    margin-top:20px;
-    line-height:1.7
+  ul.facts {
+    padding-left: 20px;
+    margin: 8px 0;
   }
 
-  .solution h2{
-    color:#765500;
-    margin-bottom:12px
+  ul.facts li {
+    margin: 6px 0;
+    line-height: 1.4;
   }
 
-  .solution p{
-    margin:10px 0
+  .hint {
+    background: #fff8e1;
+    border-left: 4px solid #f2b705;
+    padding: 10px;
+    border-radius: 6px;
+    line-height: 1.6;
+  }
+
+  .rules {
+    background: #eaf5ed;
+    border-left: 4px solid #0b6b3a;
+    padding: 12px;
+    border-radius: 8px;
+    margin: 14px 0;
+    line-height: 1.6;
+    font-size: .9rem;
+  }
+
+  .penalty {
+    color: #b00020;
+    font-size: .85rem;
+    font-weight: 500;
+    margin: 6px 0;
+  }
+
+  .logout {
+    width: auto;
+    padding: 7px 12px;
+    margin: 0;
+    font-size: .8rem;
+    background: #e5e7eb;
+    color: #344054;
+  }
+
+  .question-result {
+    border-bottom: 1px solid #e0e5ea;
+    padding: 12px 0;
+    margin: 8px 0;
+  }
+
+  .balance {
+    color: #0b6b3a;
+    font-size: 1.2rem;
+    white-space: nowrap;
+  }
+
+  fieldset {
+    border: 0;
+    padding: 0;
+    margin: 20px 0;
+  }
+
+  legend {
+    line-height: 1.5;
   }
 
 </style>
@@ -177,74 +211,100 @@
 
 <main id="app"></main>
 
+
+<!-- ======================================
+     SCRIPT DEPENDENCIES
+     ====================================== -->
+
 <script src="config.js?v=3"></script>
-<script src="engine.js?v=3"></script>
-
-<!-- Updated version to load the latest Day 1 solutions -->
-
-<script src="day1.js?v=7"></script>
-
-<script src="day2.js?v=3"></script>
+<script src="engine.js?v=10"></script>
+<script src="day1.js?v=4"></script>
+<script src="day2.js?v=10"></script>
 <script src="day3.js?v=3"></script>
-<script src="api.js?v=6"></script>
+<script src="api.js?v=5"></script>
+
 
 <script>
+
+// =========================================
+// BASIC HELPERS
+// =========================================
 
 const $ = id => document.getElementById(id);
 
 const app = $('app');
 
 
-// =========================================
-// LOCAL STORAGE
-// =========================================
-
 const store = {
 
   get: k => {
+
     try {
+
       return localStorage.getItem(k) || '';
+
     } catch (e) {
+
       return '';
+
     }
+
   },
 
   set: (k, v) => {
+
     try {
+
       localStorage.setItem(k, v);
+
     } catch (e) {}
+
   },
 
   remove: k => {
+
     try {
+
       localStorage.removeItem(k);
+
     } catch (e) {}
+
   }
 
 };
 
 
-const esc = s => String(s ?? '').replace(
+const esc = s => String(s).replace(
+
   /[&<>"]/g,
+
   c => ({
+
     '&': '&amp;',
+
     '<': '&lt;',
+
     '>': '&gt;',
+
     '"': '&quot;'
+
   }[c])
+
 );
 
 
 const steps = h =>
-  esc(h).split('. ').join('.<br>');
+
+  esc(h).split('. ').join('.<br><br>');
 
 
 const money = n =>
+
   'H$' + Math.round(n).toLocaleString('en-US');
 
 
 // =========================================
-// CHECK REQUIRED FILES
+// CHECK SCRIPT DEPENDENCIES
 // =========================================
 
 const ready =
@@ -266,27 +326,17 @@ const ready =
 
 function fatal() {
 
-  app.innerHTML = `
+  document.body.innerHTML =
 
-    <div class="card">
+    '<div style="font-family:system-ui;max-width:560px;margin:30px auto;padding:16px;background:#fff;color:#000;border-radius:12px">' +
 
-      <h2 class="err">Some files are out of date</h2>
+    '<h2 style="color:#b00020">Some files are out of date</h2>' +
 
-      <p>
-        Check that config.js, engine.js, api.js,
-        day1.js, day2.js and day3.js are available.
-      </p>
+    '<p>Upload all required JavaScript files to GitHub and refresh this page.</p>' +
 
-      <p>
-        Make sure the updated api.js includes
-        registerStudent().
-      </p>
+    '<p>On Mac, press Command + Shift + R.</p>' +
 
-      <p>Refresh this page.</p>
-
-    </div>
-
-  `;
+    '</div>';
 
 }
 
@@ -294,6 +344,7 @@ function fatal() {
 window.addEventListener('error', e => {
 
   const d =
+
     document.getElementById('dbg') ||
 
     document.body.appendChild(
@@ -303,12 +354,17 @@ window.addEventListener('error', e => {
         document.createElement('div'),
 
         {
+
           id: 'dbg',
 
           style:
+
             'position:fixed;bottom:0;left:0;right:0;' +
+
             'background:#b00020;color:#fff;' +
+
             'padding:6px;font:12px system-ui'
+
         }
 
       )
@@ -321,15 +377,12 @@ window.addEventListener('error', e => {
 
 
 // =========================================
-// STUDENT LOGIN INFORMATION
+// STUDENT LOGIN VARIABLES
 // =========================================
 
 let me = store.get('ps_user');
 
 let studentName = store.get('ps_name');
-
-
-// Original automatic session code functionality.
 
 let code =
 
@@ -348,20 +401,355 @@ let pending = null;
 
 let viewKey = '';
 
-let started = false;
+let active = false;
 
 let badCode = false;
 
-let loggedIn = false;
+let submitting = false;
+
+let loginBusy = false;
+
+let accountVersion = 0;
 
 
 // =========================================
-// MASK OU ID
+// SESSION AND GAME HELPERS
 // =========================================
 
-function maskId(id) {
+const isOpen = () =>
 
-  return '*****' + String(id).slice(-4);
+  !!(
+
+    st &&
+
+    st.round > 0 &&
+
+    st.open_until &&
+
+    Date.parse(st.open_until) > API.now()
+
+  );
+
+
+const upTo = () => {
+
+  if (!st || st.round === 0) return 0;
+
+  return isOpen()
+
+    ? st.round - 1
+
+    : st.round;
+
+};
+
+
+function sameCode(a, b) {
+
+  return String(a || '').trim().toLowerCase() ===
+
+    String(b || '').trim().toLowerCase();
+
+}
+
+
+function syncMine() {
+
+  mine = {};
+
+  if (!st) return;
+
+  allMine.forEach(a => {
+
+    if (
+
+      String(a.student) === String(me) &&
+
+      Number(a.game) === Number(st.game)
+
+    ) {
+
+      mine[a.round] = a;
+
+    }
+
+  });
+
+}
+
+
+function hasPlayedToday() {
+
+  if (!st) return false;
+
+  return allMine.some(a =>
+
+    String(a.student) === String(me) &&
+
+    Number(a.game) === Number(st.game)
+
+  );
+
+}
+
+
+// =========================================
+// LOGIN SCREEN
+// =========================================
+
+function loginView(msg) {
+
+  active = false;
+
+  viewKey = '';
+
+  app.innerHTML = `
+
+    <h1>🎄 Probability Studio</h1>
+
+    <div class="card">
+
+      <h2>Join the game</h2>
+
+      <label for="c">
+
+        Session code
+
+      </label>
+
+      <input
+
+        id="c"
+
+        value="${esc(code)}"
+
+        placeholder="Code shown by instructor"
+
+        autocapitalize="characters"
+
+      >
+
+      <label for="name">
+
+        Full name
+
+      </label>
+
+      <input
+
+        id="name"
+
+        value="${esc(studentName)}"
+
+        placeholder="Enter your full name"
+
+        autocomplete="name"
+
+        autocapitalize="words"
+
+      >
+
+      <label for="u">
+
+        9-digit OU ID
+
+      </label>
+
+      <input
+
+        id="u"
+
+        value="${esc(me)}"
+
+        placeholder="Enter your 9-digit OU ID"
+
+        inputmode="numeric"
+
+        maxlength="9"
+
+        autocomplete="off"
+
+      >
+
+      <button id="go">
+
+        Join game
+
+      </button>
+
+      <p class="err" id="lm">
+
+        ${esc(msg || '')}
+
+      </p>
+
+    </div>
+
+  `;
+
+
+  $('go').onclick = joinGame;
+
+}
+
+
+// =========================================
+// REGISTER STUDENT AND JOIN
+// =========================================
+
+async function joinGame() {
+
+  if (loginBusy) return;
+
+  const u = $('u').value.trim();
+
+  const n = $('name').value.trim();
+
+  const c = $('c').value.trim();
+
+
+  if (!n || n.length < 2 || n.length > 100) {
+
+    $('lm').textContent =
+
+      'Please enter your full name.';
+
+    return;
+
+  }
+
+
+  if (!/^[0-9]{9}$/.test(u)) {
+
+    $('lm').textContent =
+
+      'Please enter a valid 9-digit OU ID.';
+
+    return;
+
+  }
+
+
+  if (!c) {
+
+    $('lm').textContent =
+
+      'Please enter the session code.';
+
+    return;
+
+  }
+
+
+  loginBusy = true;
+
+  $('go').disabled = true;
+
+  $('go').textContent = 'Joining…';
+
+  $('lm').textContent = '';
+
+
+  try {
+
+    const currentState = await API.state();
+
+
+    if (!sameCode(currentState.code, c)) {
+
+      throw new Error(
+
+        'Incorrect session code. Check the instructor screen.'
+
+      );
+
+    }
+
+
+    // Save the full name and OU ID to Supabase.
+
+    await API.registerStudent(u, n);
+
+
+    const savedAnswers = await API.mine(u);
+
+
+    accountVersion++;
+
+
+    me = u;
+
+    studentName = n;
+
+    code = c;
+
+    st = currentState;
+
+    allMine = savedAnswers || [];
+
+    pending = null;
+
+    badCode = false;
+
+    viewKey = '';
+
+
+    syncMine();
+
+
+    store.set('ps_user', me);
+
+    store.set('ps_name', studentName);
+
+    store.set('ps_code', code);
+
+
+    active = true;
+
+
+    try {
+
+      history.replaceState(
+
+        null,
+
+        '',
+
+        location.pathname
+
+      );
+
+    } catch (e) {}
+
+
+    render();
+
+
+  } catch (e) {
+
+    if ($('lm')) {
+
+      $('lm').textContent =
+
+        e.message ||
+
+        'Could not join. Please try again.';
+
+    }
+
+    if ($('go')) {
+
+      $('go').disabled = false;
+
+      $('go').textContent = 'Join game';
+
+    }
+
+  } finally {
+
+    loginBusy = false;
+
+  }
 
 }
 
@@ -372,343 +760,72 @@ function maskId(id) {
 
 function logout() {
 
-  if (pending) {
+  if (pending || submitting) {
 
-    alert('Your submission is still saving. Please wait.');
+    alert(
 
-    return;
+      'Your answer is still being saved. Please try again shortly.'
 
-  }
-
-
-  if (!confirm('Are you sure you want to log out?')) {
+    );
 
     return;
 
   }
 
 
-  const currentCode = code;
+  accountVersion++;
 
-  loggedIn = false;
+  active = false;
+
+  me = '';
+
+  studentName = '';
+
+  mine = {};
+
+  allMine = [];
+
+  pending = null;
+
+  viewKey = '';
 
 
   store.remove('ps_user');
 
   store.remove('ps_name');
 
-  store.remove('ps_code');
 
+  // Keep the session code for the next login.
 
-  const url = new URL(location.href);
-
-  url.search = '';
-
-
-  if (currentCode) {
-
-    url.searchParams.set('code', currentCode);
-
-  }
-
-
-  location.replace(url.href);
+  loginView();
 
 }
 
 
 // =========================================
-// STUDENT LOGIN PAGE
-// =========================================
-
-function loginView(msg) {
-
-  loggedIn = false;
-
-  viewKey = '';
-
-
-  app.innerHTML = `
-
-    <h1>🎄 Probability Studio</h1>
-
-    <div class="card">
-
-      <label for="c">
-        Session code (on the screen)
-      </label>
-
-      <input
-
-        id="c"
-        type="text"
-        value="${esc(code)}"
-        autocapitalize="characters"
-        autocomplete="off"
-
-      >
-
-
-      <label for="studentName">
-        Full Name
-      </label>
-
-      <input
-
-        id="studentName"
-        type="text"
-        value="${esc(studentName)}"
-        placeholder="Enter your first and last name"
-        autocomplete="name"
-        maxlength="120"
-
-      >
-
-
-      <label for="u">
-        OU ID (9 digits)
-      </label>
-
-      <input
-
-        id="u"
-        type="text"
-        value="${esc(/^[0-9]{9}$/.test(me) ? me : '')}"
-        placeholder="Enter your 9-digit OU ID"
-        inputmode="numeric"
-        maxlength="9"
-        autocomplete="off"
-
-      >
-
-
-      <button id="go">Join</button>
-
-
-      <p class="err" id="lm">
-        ${esc(msg || '')}
-      </p>
-
-    </div>
-
-  `;
-
-
-  // Allow only numeric OU IDs.
-
-  $('u').oninput = () => {
-
-    $('u').value =
-
-      $('u').value.replace(/[^0-9]/g, '').slice(0, 9);
-
-  };
-
-
-  $('go').onclick = async () => {
-
-    const u = $('u').value.trim();
-
-    const c = $('c').value.trim();
-
-    const name = $('studentName').value
-      .trim()
-      .replace(/\s+/g, ' ');
-
-
-    if (!c) {
-
-      $('lm').textContent =
-        'Please enter the session code.';
-
-      return;
-
-    }
-
-
-    if (name.length < 2 || name.length > 120) {
-
-      $('lm').textContent =
-        'Please enter your full name.';
-
-      return;
-
-    }
-
-
-    if (!/^[0-9]{9}$/.test(u)) {
-
-      $('lm').textContent =
-        'OU ID must contain exactly 9 digits.';
-
-      return;
-
-    }
-
-
-    $('go').disabled = true;
-
-    $('go').textContent = 'Joining…';
-
-    $('lm').textContent = '';
-
-
-    try {
-
-      const currentState = await API.state();
-
-
-      // Verify session code.
-
-      if (
-
-        String(currentState.code).toLowerCase() !==
-        c.toLowerCase()
-
-      ) {
-
-        $('lm').textContent =
-          'Incorrect session code. Check the screen.';
-
-        return;
-
-      }
-
-
-      // Save student name and OU ID in Supabase.
-
-      await API.registerStudent(u, name);
-
-
-      me = u;
-
-      code = c;
-
-      studentName = name;
-
-      badCode = false;
-
-
-      store.set('ps_user', me);
-
-      store.set('ps_code', code);
-
-      store.set('ps_name', studentName);
-
-
-      try {
-
-        history.replaceState(
-          null,
-          '',
-          location.pathname
-        );
-
-      } catch (e) {}
-
-
-      // Clear any previously loaded student data.
-
-      allMine = [];
-
-      mine = {};
-
-      pending = null;
-
-      st = null;
-
-      viewKey = '';
-
-      loggedIn = true;
-
-
-      app.innerHTML = `
-
-        <h1>🎄 Probability Studio</h1>
-
-        <div class="card">
-          Loading your game…
-        </div>
-
-      `;
-
-
-      if (!started) {
-
-        started = true;
-
-        tick();
-
-      }
-
-
-    } catch (e) {
-
-      if ($('lm')) {
-
-        $('lm').textContent =
-          'Unable to join. Check your connection or contact the instructor.';
-
-      }
-
-      console.error('Registration error:', e);
-
-
-    } finally {
-
-      if ($('go')) {
-
-        $('go').disabled = false;
-
-        $('go').textContent = 'Join';
-
-      }
-
-    }
-
-  };
-
-}
-
-
-// =========================================
-// GAME STATUS
-// =========================================
-
-const isOpen = () =>
-
-  st &&
-
-  st.open_until &&
-
-  Date.parse(st.open_until) > API.now();
-
-
-const upTo = () =>
-
-  (
-
-    st.round === 0
-
-      ? 0
-
-      : (isOpen() ? st.round - 1 : st.round)
-
-  );
-
-
-// =========================================
-// NUMERICAL ANSWER SUPPORT
+// NUMERICAL ANSWER PARSING
 // =========================================
 
 function parseAnswer(s, kind) {
 
-  s = String(s).trim().replace(/[$,]/g, '');
+  s = String(s)
+
+    .trim()
+
+    .replace(/[$,]/g, '');
+
 
   if (!s) return null;
 
 
-  let x = parseFloat(s);
+  const percent = s.endsWith('%');
+
+  let x = Number(
+
+    percent ? s.slice(0, -1) : s
+
+  );
+
 
   if (!Number.isFinite(x)) return null;
 
@@ -717,7 +834,7 @@ function parseAnswer(s, kind) {
 
     kind !== 'num' &&
 
-    (s.includes('%') || x > 1)
+    (percent || x > 1)
 
   ) {
 
@@ -732,28 +849,133 @@ function parseAnswer(s, kind) {
 
 
 // =========================================
+// NEW: QUESTION DEDUCTIONS
+// =========================================
+
+function questionPenalty(R, i) {
+
+  const a = R.asks[i];
+
+  return a.penalty !== undefined
+
+    ? a.penalty
+
+    : 500;
+
+}
+
+
+// =========================================
+// NEW: SCORING INSTRUCTIONS
+// =========================================
+
+function scoringRules(R, mc) {
+
+  const day = Number(st.game);
+
+
+  // Day 2: new deduction-only rules.
+
+  if (day === 2) {
+
+    return `
+
+      <div class="rules">
+
+        <b>Scoring rules</b><br>
+
+        Starting balance: H$1,000,000.<br>
+
+        Correct answers maintain your balance.<br>
+
+        Incorrect or unanswered Q1:
+
+        −${money(questionPenalty(R, 0))}.<br>
+
+        Incorrect or unanswered Q2:
+
+        −${money(questionPenalty(R, 1))}.<br>
+
+        Incorrect or unanswered Q3:
+
+        −${money(questionPenalty(R, 2))}.<br>
+
+        Incorrect or unanswered final decision:
+
+        −H$500.
+
+      </div>
+
+    `;
+
+  }
+
+
+  // Day 3: deduction-only engine behavior.
+
+  if (day === 3) {
+
+    return `
+
+      <div class="rules">
+
+        <b>Scoring rules</b><br>
+
+        Starting balance: H$1,000,000.<br>
+
+        Correct answers maintain your balance.<br>
+
+        Incorrect questions result in deductions.<br>
+
+        Your financial decision also affects your balance.
+
+      </div>
+
+    `;
+
+  }
+
+
+  // Day 1: original bonus system.
+
+  return `
+
+    <div class="rules">
+
+      ${mc
+
+        ? 'Each correct academic answer earns '
+
+        : 'Optional bonus: +'}
+
+      ${money(Engine.BONUS * Engine.SCALE)}.
+
+    </div>
+
+  `;
+
+}
+
+
+// =========================================
 // RENDER STUDENT PAGE
 // =========================================
 
 function render() {
 
-  if (!loggedIn || !st) return;
+  if (!active || !st) return;
 
 
-  if (
-
-    String(st.code).toLowerCase() !==
-
-    code.toLowerCase()
-
-  ) {
+  if (!sameCode(st.code, code)) {
 
     if (!badCode) {
 
       badCode = true;
 
       loginView(
-        'That session code does not match. Check the screen.'
+
+        'The session code has changed. Please check the instructor screen.'
+
       );
 
     }
@@ -766,14 +988,13 @@ function render() {
   badCode = false;
 
 
-  const hasDayAnswers = allMine.some(a =>
+  // Avoid refreshing the whole form while
 
-    Number(a.game) === Number(st.game)
-
-  );
-
+  // students are selecting their answers.
 
   const key = [
+
+    me,
 
     st.game,
 
@@ -785,7 +1006,7 @@ function render() {
 
     !!pending,
 
-    hasDayAnswers
+    hasPlayedToday()
 
   ].join('|');
 
@@ -799,10 +1020,37 @@ function render() {
   }
 
 
+  // Update balance without rebuilding the form.
+
+  const balanceEl = $('currentBalance');
+
+  if (balanceEl) {
+
+    balanceEl.textContent = money(
+
+      Engine.cumulative(
+
+        me,
+
+        allMine,
+
+        Number(st.game),
+
+        upTo()
+
+      )
+
+    );
+
+  }
+
+
+  // Update the timer separately.
+
   const t = $('timer');
 
 
-  if (t) {
+  if (t && isOpen()) {
 
     const s = Math.max(
 
@@ -810,7 +1058,13 @@ function render() {
 
       Math.ceil(
 
-        (Date.parse(st.open_until) - API.now()) / 1000
+        (
+
+          Date.parse(st.open_until) -
+
+          API.now()
+
+        ) / 1000
 
       )
 
@@ -819,110 +1073,42 @@ function render() {
 
     t.textContent =
 
-      Math.floor(s / 60) + ':' +
+      Math.floor(s / 60) +
+
+      ':' +
 
       String(s % 60).padStart(2, '0');
 
+
+    if (s <= 30) {
+
+      t.style.color = '#b00020';
+
+    } else {
+
+      t.style.color = '';
+
+    }
+
   }
 
 }
 
 
 // =========================================
-// MULTIPLE-CHOICE QUESTION DISPLAY
-// =========================================
-
-function questionHTML(a, i) {
-
-  let html = `
-
-    <div class="question">
-
-      <p>
-
-        <b>
-          Question ${i + 1}. ${esc(a.label)}
-        </b>
-
-      </p>
-
-  `;
-
-
-  if (Array.isArray(a.choices) && a.choices.length) {
-
-
-    html += a.choices.map((o, j) => `
-
-      <label class="opt">
-
-        <input
-
-          type="radio"
-
-          name="q${i}"
-
-          value="${j}"
-
-        >
-
-        <span>
-
-          ${esc(o.id || String.fromCharCode(65 + j))}.
-
-          ${esc(o.label)}
-
-        </span>
-
-      </label>
-
-    `).join('');
-
-
-  } else {
-
-
-    // Support original numerical questions.
-
-    html += `
-
-      <input
-
-        id="n${i}"
-
-        type="text"
-
-        inputmode="${a.kind === 'num' ? 'text' : 'decimal'}"
-
-        placeholder="Enter your answer"
-
-      >
-
-    `;
-
-  }
-
-
-  html += '</div>';
-
-
-  return html;
-
-}
-
-
-// =========================================
-// DRAW STUDENT GAME PAGE
+// MAIN STUDENT DASHBOARD
 // =========================================
 
 function draw() {
 
-  if (!loggedIn || !st) return;
+  if (!st || !active) return;
 
 
   const G = GAMES[st.game];
 
-  const r = st.round;
+  const r = Number(st.round);
+
+  const day = Number(st.game);
 
 
   if (!G) {
@@ -933,7 +1119,7 @@ function draw() {
 
       <div class="card">
 
-        <h2>Day ${st.game} is not ready yet</h2>
+        <h2>Day ${day} is not ready yet</h2>
 
       </div>
 
@@ -943,74 +1129,6 @@ function draw() {
 
   }
 
-
-  // =========================================
-  // WAITING SCREEN FOR NEW STUDENTS
-  // =========================================
-
-  // Prevent new students from seeing old
-  // results when they join a closed game.
-
-  if (
-
-    r > 0 &&
-
-    !isOpen() &&
-
-    !allMine.some(a => Number(a.game) === Number(st.game))
-
-  ) {
-
-    app.innerHTML = `
-
-      <h1>🎄 ${esc(G.name)}</h1>
-
-      <div class="card">
-
-        <div class="bar">
-
-          <span>OU ID: ${esc(maskId(me))}</span>
-
-          <button class="logout" id="logout">
-            Logout
-          </button>
-
-        </div>
-
-      </div>
-
-
-      <div class="card">
-
-        <h2>
-          Waiting for the instructor to open the game…
-        </h2>
-
-        <p>${esc(G.intro)}</p>
-
-        <p class="muted">
-
-          Keep this page open.
-
-          The questions will appear automatically
-
-          when the instructor starts the game.
-
-        </p>
-
-      </div>
-
-    `;
-
-
-    $('logout').onclick = logout;
-
-    return;
-
-  }
-
-
-  // Calculate current Holiday Dollar balance.
 
   const bal = Engine.cumulative(
 
@@ -1018,7 +1136,7 @@ function draw() {
 
     allMine,
 
-    st.game,
+    day,
 
     upTo()
 
@@ -1027,36 +1145,36 @@ function draw() {
 
   let html = `
 
-    <h1>🎄 ${esc(G.name)}</h1>
+    <div class="bar">
 
-    <div class="card">
+      <h1>🎄 ${esc(G.name)}</h1>
 
-      <div class="bar">
+      <button id="logout" class="logout">
 
-        <span>
-          OU ID: ${esc(maskId(me))}
-        </span>
+        Logout
 
-        <button
+      </button>
 
-          class="logout"
+    </div>
 
-          id="logout"
 
-        >
+    <div class="card bar">
 
-          Logout
+      <div>
 
-        </button>
+        <b>${esc(studentName)}</b>
+
+        <div class="muted">
+
+          OU ID: *****${esc(me.slice(-4))}
+
+        </div>
 
       </div>
 
+      <div class="balance" id="currentBalance">
 
-      <div class="bar" style="margin-top:12px;">
-
-        <span>Balance</span>
-
-        <span>${money(bal)}</span>
+        ${money(bal)}
 
       </div>
 
@@ -1065,18 +1183,26 @@ function draw() {
   `;
 
 
-  // =========================================
-  // LOBBY
-  // =========================================
+  // =======================================
+  // LOBBY AND WAITING SCREEN
+  // =======================================
 
-  if (r === 0) {
+  if (
+
+    r === 0 ||
+
+    (!isOpen() && !hasPlayedToday() && !pending)
+
+  ) {
 
     html += `
 
       <div class="card">
 
         <h2>
-          Waiting for the instructor…
+
+          Waiting for your instructor to open the game…
+
         </h2>
 
         <p>${esc(G.intro)}</p>
@@ -1085,7 +1211,9 @@ function draw() {
 
           Keep this page open.
 
-          The first game will appear automatically.
+          The questions will appear automatically when
+
+          your instructor opens the game.
 
         </p>
 
@@ -1094,182 +1222,385 @@ function draw() {
     `;
 
 
-  } else {
+    app.innerHTML = html;
+
+    $('logout').onclick = logout;
+
+    return;
+
+  }
 
 
-    const R = Engine.build(
+  const R = Engine.build(
 
-      st.game,
+    day,
 
-      me,
+    me,
 
-      r
+    r
 
-    );
+  );
 
 
-    // =========================================
-    // GAME OPEN
-    // =========================================
+  const mc = R.asks.some(
 
-    if (isOpen()) {
+    a => Array.isArray(a.choices)
+
+  );
+
+
+  // =======================================
+  // GAME IS OPEN
+  // =======================================
+
+  if (isOpen()) {
+
+    html += `
+
+      <div class="card">
+
+        <div class="bar">
+
+          <span>
+
+            Game ${r} of ${G.rounds.length}
+
+          </span>
+
+          <span id="timer"></span>
+
+        </div>
+
+      </div>
+
+    `;
+
+
+    // =====================================
+    // STUDENT HAS ALREADY SUBMITTED
+    // =====================================
+
+    if (mine[r]) {
 
       html += `
 
-        <div class="card">
+        <div class="card good">
 
-          <div class="bar">
+          <h2>✓ Answers submitted successfully</h2>
 
-            <span>
+          <p>
 
-              Game ${r} of ${G.rounds.length}
+            Your answers have been saved.
 
-            </span>
+          </p>
 
-            <span id="timer"></span>
+          <p>
 
-          </div>
+            Wait for the timer to finish.
+
+            Your results and solutions will appear here.
+
+          </p>
 
         </div>
 
       `;
 
+    }
 
-      // Student has already submitted.
 
-      if (mine[r]) {
+    // =====================================
+    // SUBMISSION IN PROGRESS
+    // =====================================
 
-        html += `
+    else if (pending) {
 
-          <div class="card good">
+      html += `
 
-            <h2>✓ Answer saved</h2>
+        <div class="card">
 
-            <p>
+          <h2>Saving your answers…</h2>
 
-              Wait for the timer to finish.
+          <p class="muted">
 
-              Your results will appear here.
+            Please keep this page open.
 
-            </p>
+            Your submission will retry if the
 
-          </div>
+            connection is interrupted.
+
+          </p>
+
+        </div>
+
+      `;
+
+    }
+
+
+    // =====================================
+    // DISPLAY GAME QUESTIONS
+    // =====================================
+
+    else {
+
+      html += `
+
+        <div class="card">
+
+          <h2>${esc(R.title)}</h2>
+
+          <p class="what">
+
+            ${esc(R.what)}
+
+          </p>
+
+          <ul class="facts">
+
+            ${R.facts.map(x =>
+
+              `<li>${esc(x)}</li>`
+
+            ).join('')}
+
+          </ul>
+
+
+          ${
+
+            day === 1 && R.hint && !mc
+
+              ? `<p class="hint">
+
+                  <b>Hint:</b><br>
+
+                  ${steps(R.hint)}
+
+                </p>`
+
+              : ''
+
+          }
+
+
+          <form id="f">
+
+      `;
+
+
+      // ===================================
+      // ACADEMIC QUESTIONS
+      // ===================================
+
+      const questions = R.asks.map((a, i) => {
+
+
+        const penaltyLabel =
+
+          day === 2 || day === 3
+
+            ? `<div class="penalty">
+
+                Incorrect or unanswered:
+
+                −${money(questionPenalty(R, i))}
+
+              </div>`
+
+            : '';
+
+
+        // Multiple-choice question.
+
+        if (Array.isArray(a.choices)) {
+
+          return `
+
+            <fieldset>
+
+              <legend>
+
+                <b>
+
+                  Question ${i + 1}.
+
+                  ${esc(a.label)}
+
+                </b>
+
+              </legend>
+
+
+              ${penaltyLabel}
+
+
+              ${a.choices.map((c, j) => `
+
+                <label class="opt">
+
+                  <input
+
+                    type="radio"
+
+                    name="n${i}"
+
+                    value="${j}"
+
+                    required
+
+                  >
+
+                  <span>
+
+                    ${esc(c.id)}.
+
+                    ${esc(c.label)}
+
+                  </span>
+
+                </label>
+
+              `).join('')}
+
+            </fieldset>
+
+          `;
+
+        }
+
+
+        // Numerical question.
+
+        return `
+
+          <label for="n${i}">
+
+            Question ${i + 1}.
+
+            ${esc(a.label)}
+
+            ${
+
+              a.kind === 'num'
+
+                ? ''
+
+                : ' (decimal or percentage)'
+
+            }
+
+          </label>
+
+
+          ${penaltyLabel}
+
+
+          <input
+
+            id="n${i}"
+
+            inputmode="${
+
+              a.kind === 'num'
+
+                ? 'text'
+
+                : 'decimal'
+
+            }"
+
+          >
 
         `;
 
-
-      } else if (pending) {
-
-
-        html += `
-
-          <div class="card">
-
-            <h2 class="err">
-
-              Saving… not saved yet
-
-            </h2>
-
-            <p>
-
-              Keep this page open.
-
-              Your submission will retry automatically.
-
-            </p>
-
-          </div>
-
-        `;
+      }).join('');
 
 
-      } else {
+      // ===================================
+      // FINAL FINANCIAL DECISION
+      // ===================================
+
+      const decision = `
+
+        <fieldset>
+
+          <legend>
+
+            <b>
+
+              Question ${R.asks.length + 1}.
+
+              ${esc(
+
+                R.decision
+
+                  ? R.decision.label
+
+                  : 'Your final decision'
+
+              )}
+
+            </b>
+
+          </legend>
 
 
-        // =====================================
-        // DISPLAY QUESTIONS
-        // =====================================
+          ${
 
-        html += `
+            day === 2
 
-          <div class="card">
+              ? `<div class="penalty">
 
-            <h2>${esc(R.title)}</h2>
+                  Incorrect or unanswered:
 
-            <p class="what">
+                  −H$500
 
-              ${esc(R.what)}
+                </div>`
 
-            </p>
+              : ''
 
-
-            <ul class="facts">
-
-              ${R.facts.map(x =>
-
-                `<li>${esc(x)}</li>`
-
-              ).join('')}
-
-            </ul>
+          }
 
 
-            <form id="f">
+          ${R.options.map(o => `
 
-        `;
+            <label class="opt">
 
+              <input
 
-        // Academic questions first.
+                type="radio"
 
-        html += R.asks.map(
+                name="ch"
 
-          (a, i) => questionHTML(a, i)
+                value="${esc(o.id)}"
 
-        ).join('');
+                required
 
+              >
 
-        // Final financial decision last.
+              <span>${esc(o.label)}</span>
 
-        html += `
+            </label>
 
-          <div class="question">
+          `).join('')}
 
-            <p>
+        </fieldset>
 
-              <b>
-
-                Question ${R.asks.length + 1}.
-                Your final decision
-
-              </b>
-
-            </p>
+      `;
 
 
-            ${R.options.map(o => `
-
-              <label class="opt">
-
-                <input
-
-                  type="radio"
-
-                  name="ch"
-
-                  value="${esc(o.id)}"
-
-                >
-
-                <span>${esc(o.label)}</span>
-
-              </label>
-
-            `).join('')}
+      const rules = scoringRules(R, mc);
 
 
-          </div>
+      html += mc
 
+        ? rules + questions + decision
+
+        : decision + rules + questions;
+
+
+      html += `
 
           <button type="submit" id="sub">
 
@@ -1277,267 +1608,210 @@ function draw() {
 
           </button>
 
-
           <p class="err" id="fm"></p>
-
-
-          </form>
-
-          </div>
-
-        `;
-
-      }
-
-
-    } else {
-
-
-      // =========================================
-      // GAME CLOSED — DISPLAY RESULTS
-      // =========================================
-
-      const res = Engine.result(
-
-        R,
-
-        mine[r]
-
-      );
-
-
-      const lab = id => {
-
-        const option = R.options.find(
-
-          o => o.id === id
-
-        );
-
-        return option ? option.label : id;
-
-      };
-
-
-      const decisionDelta =
-
-        res.decisionDelta ?? res.delta;
-
-
-      html += `
-
-        <div class="card">
-
-          <h2>
-
-            Game ${r} results
-
-          </h2>
 
           <p class="muted">
 
-            ${esc(R.lesson || '')}
+            Make sure to submit before the timer ends.
+
+            You cannot change your answers after submission.
 
           </p>
+
+        </form>
+
+      </div>
 
       `;
 
+    }
 
-      // Display the student's financial decision.
-
-      if (res.answered && mine[r]) {
-
-        html += `
-
-          <p>
-
-            You chose:
-
-            <b>
-
-              ${esc(lab(mine[r].choice))}
-
-            </b>
-
-          </p>
-
-        `;
+  }
 
 
-      } else {
+  // =======================================
+  // GAME IS CLOSED — DISPLAY RESULTS
+  // =======================================
+
+  else if (pending) {
+
+    html += `
+
+      <div class="card">
+
+        <h2>Checking your submission…</h2>
+
+        <p>Please keep this page open.</p>
+
+      </div>
+
+    `;
+
+  } else {
+
+    const saved = mine[r];
+
+    const res = Engine.result(R, saved);
 
 
-        html += `
+    const lab = id =>
 
-          <p class="err">
+      (
 
-            You did not answer in time.
+        R.options.find(o => o.id === id) ||
 
-            This counts as the worst financial option.
+        { label: 'No choice selected' }
 
-          </p>
-
-        `;
-
-      }
+      ).label;
 
 
-      // Best financial choice.
+    html += `
+
+      <div class="card">
+
+        <h2>
+
+          Game ${r} results
+
+        </h2>
+
+        <p class="muted">
+
+          ${esc(R.lesson)}
+
+        </p>
+
+    `;
+
+
+    if (!saved) {
 
       html += `
 
-        <p>
+        <p class="err">
 
-          Best financial choice:
-
-          <b>${esc(lab(res.best))}</b>
+          No answers were submitted for this game.
 
         </p>
 
       `;
 
-
-      if (decisionDelta < -0.005) {
-
-        html += `
-
-          <p>
-
-            Financial loss:
-
-            ${money(-decisionDelta * Engine.SCALE)}
-
-          </p>
-
-        `;
+    }
 
 
-      } else if (res.answered) {
+    // =====================================
+    // INDIVIDUAL ACADEMIC QUESTION RESULTS
+    // =====================================
+
+    html += R.asks.map((a, i) => {
 
 
-        html += `
-
-          <p class="good">
-
-            Best financial choice!
-
-          </p>
-
-        `;
-
-      }
+      const correct = !!res.right[i];
 
 
-      // Academic bonuses.
+      const deduction =
 
-      if (res.bonus) {
+        !correct &&
 
-        html += `
+        (
 
-          <p class="good">
+          day === 2 ||
 
-            Academic bonus:
+          (
 
-            +${money(res.bonus * Engine.SCALE)}
+            saved &&
 
-          </p>
+            (
 
-        `;
+              day === 3 ||
 
-      }
+              a.type === 'multiple-choice'
 
+            )
 
-      // Academic deductions.
+          )
 
-      if (res.penaltyH) {
+        )
 
-        html += `
+          ? `<p class="err">
 
-          <p class="err">
+              Deduction:
 
-            Academic deductions:
+              −${money(questionPenalty(R, i))}
 
-            -${money(Math.abs(res.penaltyH))}
+            </p>`
 
-          </p>
-
-        `;
-
-      }
+          : '';
 
 
-      // Financial comparison table.
-
-      html += `
-
-        <table>
-
-          ${R.options.map(o => `
-
-            <tr>
-
-              <td>
-
-                ${esc(o.label)}
-
-              </td>
-
-              <td align="right">
-
-                net $${Number(R.values[o.id]).toFixed(2)}
-
-              </td>
-
-            </tr>
-
-          `).join('')}
-
-        </table>
-
-      `;
+      if (Array.isArray(a.choices)) {
 
 
-      // =========================================
-      // DISPLAY CORRECT ACADEMIC ANSWERS
-      // =========================================
+        const chosen =
 
-      html += R.asks.map((a, i) => {
+          saved && Array.isArray(saved.nums)
 
+            ? a.choices.find(
 
-        const correctOption =
-
-          Array.isArray(a.choices)
-
-            ? a.choices.find(o =>
-
-                Number(o.value) === Number(a.answer)
+                c => c.value === saved.nums[i]
 
               )
 
             : null;
 
 
-        const correctAnswer = correctOption
+        const correctChoice =
 
-          ? correctOption.label
+          a.choices.find(
 
-          : String(a.answer);
+            c => c.id === a.correctChoice
 
-
-        const right =
-
-          res.right && res.right[i];
+          );
 
 
         return `
 
-          <div class="question">
+          <div class="question-result">
+
+            <b>
+
+              Question ${i + 1}.
+
+              ${esc(a.label)}
+
+            </b>
+
+
+            <p class="${correct ? 'good' : 'err'}">
+
+              ${
+
+                correct
+
+                  ? '✓ Correct'
+
+                  : '✗ Incorrect or unanswered'
+
+              }
+
+            </p>
+
 
             <p>
 
+              Your answer:
+
               <b>
 
-                Question ${i + 1}. ${esc(a.label)}
+                ${esc(
+
+                  chosen
+
+                    ? chosen.label
+
+                    : 'No answer'
+
+                )}
 
               </b>
 
@@ -1548,112 +1822,453 @@ function draw() {
 
               Correct answer:
 
-              <b>${esc(correctAnswer)}</b>
+              <b>
+
+                ${esc(
+
+                  correctChoice
+
+                    ? correctChoice.label
+
+                    : a.answer
+
+                )}
+
+              </b>
 
             </p>
 
 
-            ${res.answered ? `
+            ${deduction}
 
-              <p class="${right ? 'good' : 'err'}">
 
-                ${right ? '✓ Correct' : '✗ Incorrect'}
+            ${
 
-              </p>
+              day === 2 && correct
 
-            ` : ''}
+                ? '<p class="good">No deduction.</p>'
+
+                : ''
+
+            }
 
           </div>
 
         `;
 
-      }).join('');
+      }
 
 
-      // =========================================
-      // OLD SOLUTION DISPLAY
-      // =========================================
+      return `
 
-      /*
-      if (R.hint) {
+        <div class="question-result">
 
-        html += `
+          <b>
 
-          <p class="hint">
+            Question ${i + 1}.
 
-            <b>How to solve it:</b>
+            ${esc(a.label)}
 
-            <br>
+          </b>
 
-            ${steps(R.hint)}
+          <p>
+
+            Correct answer:
+
+            <b>${esc(a.answer)}</b>
 
           </p>
 
-        `;
+          <p class="${correct ? 'good' : 'err'}">
 
-      }
-      */
+            ${
 
+              correct
 
-      // =========================================
-      // NEW CHANGE: DETAILED STEP-BY-STEP SOLUTIONS
-      // =========================================
+                ? '✓ Correct'
 
-      // Read postSubmissionHint from day1.js.
-      // Fall back to the original hint for other days.
-      //
-      // This section is inside the closed-game
-      // results only.
+                : '✗ Incorrect or unanswered'
 
-      const solution =
+            }
 
-        R.postSubmissionHint || R.hint;
+          </p>
 
-
-      if (solution) {
-
-        html += `
-
-          <div class="solution">
-
-            <h2>Step-by-step Solution</h2>
-
-            ${solution.split('. ').map((step, i, arr) => `
-
-              <p>
-
-                ${esc(step)}
-
-                ${i < arr.length - 1 ? '.' : ''}
-
-              </p>
-
-            `).join('')}
-
-          </div>
-
-        `;
-
-      }
-
-
-      // =========================================
-      // END OF GAME
-      // =========================================
-
-      html += `
+          ${deduction}
 
         </div>
 
-        <p class="muted">
+      `;
 
-          ${r === G.rounds.length
+    }).join('');
 
-            ? 'You have completed today’s games.'
 
-            : 'Waiting for the next game…'
+    // =====================================
+    // FINAL FINANCIAL DECISION RESULTS
+    // =====================================
+
+    html += `
+
+      <div class="question-result">
+
+        <b>
+
+          Question ${R.asks.length + 1}.
+
+          ${esc(
+
+            R.decision
+
+              ? R.decision.label
+
+              : 'Final decision'
+
+          )}
+
+        </b>
+
+        <p>
+
+          Your decision:
+
+          <b>
+
+            ${esc(
+
+              saved
+
+                ? lab(saved.choice)
+
+                : 'No choice selected'
+
+            )}
+
+          </b>
+
+        </p>
+
+    `;
+
+
+    if (
+
+      saved &&
+
+      R.decision &&
+
+      R.decision.grading === 'participation'
+
+    ) {
+
+      html += `
+
+        <p class="good">
+
+          Personal decision recorded.
+
+        </p>
+
+      `;
+
+    } else if (
+
+      R.decision &&
+
+      R.decision.grading === 'correctness'
+
+    ) {
+
+
+      const ok =
+
+        !!saved &&
+
+        (
+
+          R.decision.correctOptions ||
+
+          [res.best]
+
+        ).includes(saved.choice);
+
+
+      html += `
+
+        <p class="${ok ? 'good' : 'err'}">
+
+          ${
+
+            ok
+
+              ? '✓ Correct decision'
+
+              : '✗ Incorrect or unanswered decision'
 
           }
+
+        </p>
+
+      `;
+
+
+      if (day === 2) {
+
+        html += ok
+
+          ? '<p class="good">No deduction.</p>'
+
+          : '<p class="err">Deduction: −H$500</p>';
+
+      }
+
+    }
+
+
+    html += `
+
+        <p>
+
+          Financially best choice:
+
+          <b>${esc(lab(res.best))}</b>
+
+        </p>
+
+      </div>
+
+    `;
+
+
+    // =====================================
+    // NEW: DEDUCTION SUMMARY
+    // =====================================
+
+    const totalDeduction = Math.max(
+
+      0,
+
+      Math.round(-res.delta * Engine.SCALE)
+
+    );
+
+
+    const academicDeduction =
+
+      res.penaltyH || 0;
+
+
+    const decisionDeduction =
+
+      Math.max(
+
+        0,
+
+        Math.round(
+
+          -res.decisionDelta * Engine.SCALE
+
+        )
+
+      );
+
+
+    html += `
+
+      <div class="rules">
+
+        <h2>Game summary</h2>
+
+        <table>
+
+          <tr>
+
+            <td>Academic deductions</td>
+
+            <td align="right">
+
+              ${money(academicDeduction)}
+
+            </td>
+
+          </tr>
+
+          <tr>
+
+            <td>Financial decision deduction</td>
+
+            <td align="right">
+
+              ${money(decisionDeduction)}
+
+            </td>
+
+          </tr>
+
+          <tr>
+
+            <td><b>Total deduction</b></td>
+
+            <td align="right" class="err">
+
+              <b>−${money(totalDeduction)}</b>
+
+            </td>
+
+          </tr>
+
+          ${
+
+            day === 1
+
+              ? `<tr>
+
+                  <td>Academic bonus</td>
+
+                  <td align="right" class="good">
+
+                    +${money(
+
+                      res.bonus * Engine.SCALE
+
+                    )}
+
+                  </td>
+
+                </tr>`
+
+              : ''
+
+          }
+
+          <tr>
+
+            <td><b>Current balance</b></td>
+
+            <td align="right" class="good">
+
+              <b>${money(bal)}</b>
+
+            </td>
+
+          </tr>
+
+        </table>
+
+      </div>
+
+    `;
+
+
+    // =====================================
+    // EXPECTED VALUE COMPARISON
+    // =====================================
+
+    html += `
+
+      <h2>Financial comparison</h2>
+
+      <table>
+
+        ${R.options.map(o => `
+
+          <tr>
+
+            <td>${esc(o.label)}</td>
+
+            <td align="right">
+
+              $${R.values[o.id].toFixed(2)}
+
+            </td>
+
+          </tr>
+
+        `).join('')}
+
+      </table>
+
+    `;
+
+
+    if (day === 2) {
+
+      html += `
+
+        <p class="muted">
+
+          These expected values are used to identify
+
+          the correct financial decision.
+
+          An incorrect decision results in a fixed
+
+          H$500 deduction.
+
+        </p>
+
+      `;
+
+    }
+
+
+    // =====================================
+    // DETAILED SOLUTIONS
+    // DISPLAYED ONLY AFTER GAME CLOSES
+    // =====================================
+
+    html += `
+
+      <div class="hint">
+
+        <b>How to solve it:</b>
+
+        <br><br>
+
+        ${steps(
+
+          R.postSubmissionHint ||
+
+          R.hint ||
+
+          ''
+
+        )}
+
+      </div>
+
+      </div>
+
+    `;
+
+
+    if (r === G.rounds.length) {
+
+      html += `
+
+        <div class="card good">
+
+          <h2>🎉 All games completed!</h2>
+
+          <p>Your final balance:</p>
+
+          <h1>${money(bal)}</h1>
+
+          <p>
+
+            Thank you for participating.
+
+          </p>
+
+        </div>
+
+      `;
+
+    } else {
+
+      html += `
+
+        <p class="muted">
+
+          Waiting for the instructor to open the next game…
 
         </p>
 
@@ -1664,12 +2279,11 @@ function draw() {
   }
 
 
+  // =======================================
+  // ATTACH BUTTON EVENTS
+  // =======================================
+
   app.innerHTML = html;
-
-
-  const f = $('f');
-
-  if (f) f.onsubmit = submit;
 
 
   if ($('logout')) {
@@ -1678,11 +2292,21 @@ function draw() {
 
   }
 
+
+  const f = $('f');
+
+
+  if (f) {
+
+    f.onsubmit = submit;
+
+  }
+
 }
 
 
 // =========================================
-// SUBMIT STUDENT ANSWERS
+// MANUAL ANSWER SUBMISSION
 // =========================================
 
 async function submit(ev) {
@@ -1690,111 +2314,24 @@ async function submit(ev) {
   ev.preventDefault();
 
 
-  if (!loggedIn || pending || !isOpen()) {
+  if (
+
+    !active ||
+
+    !isOpen() ||
+
+    pending ||
+
+    submitting ||
+
+    mine[st.round]
+
+  ) {
 
     return;
 
   }
 
-
-  const R = Engine.build(
-
-    st.game,
-
-    me,
-
-    st.round
-
-  );
-
-
-  const nums = [];
-
-
-  // Collect academic answers.
-
-  for (let i = 0; i < R.asks.length; i++) {
-
-
-    const a = R.asks[i];
-
-
-    if (Array.isArray(a.choices) && a.choices.length) {
-
-
-      const selected =
-
-        document.querySelector(
-
-          `input[name="q${i}"]:checked`
-
-        );
-
-
-      if (!selected) {
-
-        $('fm').textContent =
-
-          'Please answer Question ' + (i + 1) + '.';
-
-        return;
-
-      }
-
-
-      const option =
-
-        a.choices[Number(selected.value)];
-
-
-      const value = Number(option.value);
-
-
-      if (!Number.isFinite(value)) {
-
-        $('fm').textContent =
-
-          'Question configuration error. Contact the instructor.';
-
-        return;
-
-      }
-
-
-      nums.push(value);
-
-
-    } else {
-
-
-      const value = parseAnswer(
-
-        $('n' + i).value,
-
-        a.kind
-
-      );
-
-
-      if (value === null) {
-
-        $('fm').textContent =
-
-          'Please answer Question ' + (i + 1) + '.';
-
-        return;
-
-      }
-
-
-      nums.push(value);
-
-    }
-
-  }
-
-
-  // Collect final financial decision.
 
   const ch =
 
@@ -1816,18 +2353,122 @@ async function submit(ev) {
   }
 
 
+  const R = Engine.build(
+
+    Number(st.game),
+
+    me,
+
+    Number(st.round)
+
+  );
+
+
+  const nums = [];
+
+
+  for (let i = 0; i < R.asks.length; i++) {
+
+
+    const a = R.asks[i];
+
+
+    if (Array.isArray(a.choices)) {
+
+
+      const selected =
+
+        document.querySelector(
+
+          `input[name="n${i}"]:checked`
+
+        );
+
+
+      if (!selected) {
+
+        $('fm').textContent =
+
+          'Please answer Question ' + (i + 1) + '.';
+
+        return;
+
+      }
+
+
+      const choice =
+
+        a.choices[Number(selected.value)];
+
+
+      if (
+
+        !choice ||
+
+        typeof choice.value !== 'number'
+
+      ) {
+
+        $('fm').textContent =
+
+          'Invalid answer. Please reload the page.';
+
+        return;
+
+      }
+
+
+      nums.push(choice.value);
+
+
+    } else {
+
+
+      const input = $('n' + i);
+
+
+      nums.push(
+
+        parseAnswer(
+
+          input ? input.value : '',
+
+          a.kind
+
+        )
+
+      );
+
+    }
+
+  }
+
+
+  // Double-check the timer before saving.
+
+  if (!isOpen()) {
+
+    $('fm').textContent =
+
+      'The game has already closed.';
+
+    return;
+
+  }
+
+
   $('sub').disabled = true;
 
+  $('sub').textContent = 'Submitting…';
 
-  // Original database answer structure.
 
   pending = {
 
     student: me,
 
-    game: st.game,
+    game: Number(st.game),
 
-    round: st.round,
+    round: Number(st.round),
 
     choice: ch.value,
 
@@ -1841,7 +2482,6 @@ async function submit(ev) {
 
   await trySubmit();
 
-
   render();
 
 }
@@ -1851,15 +2491,14 @@ async function submit(ev) {
 // SAVE ANSWERS TO SUPABASE
 // =========================================
 
-let submitting = false;
-
-
 async function trySubmit() {
 
-  if (submitting || !pending) return;
+  if (!pending || submitting || !active) return;
 
 
   const row = pending;
+
+  const version = accountVersion;
 
 
   submitting = true;
@@ -1871,13 +2510,20 @@ async function trySubmit() {
     await API.submit(row);
 
 
+    if (version !== accountVersion) return;
+
+
+    // Update local answers immediately.
+
     allMine = allMine.filter(a =>
 
       !(
 
-        Number(a.game) === Number(row.game) &&
+        String(a.student) === String(row.student) &&
 
-        Number(a.round) === Number(row.round)
+        Number(a.game) === row.game &&
+
+        Number(a.round) === row.round
 
       )
 
@@ -1887,11 +2533,7 @@ async function trySubmit() {
     allMine.push(row);
 
 
-    if (Number(row.game) === Number(st.game)) {
-
-      mine[row.round] = row;
-
-    }
+    syncMine();
 
 
     pending = null;
@@ -1902,37 +2544,85 @@ async function trySubmit() {
   } catch (e) {
 
 
-    if (e.status === 409) {
+    if (version !== accountVersion) return;
 
-      // Answer already submitted.
+
+    if (Number(e.status) === 409) {
+
+
+      // Verify that the answer was already saved.
+
+      try {
+
+        const savedAnswers = await API.mine(me);
+
+        if (version !== accountVersion) return;
+
+        allMine = savedAnswers || [];
+
+        syncMine();
+
+
+        const exists = allMine.some(a =>
+
+          Number(a.game) === row.game &&
+
+          Number(a.round) === row.round
+
+        );
+
+
+        if (exists) {
+
+          pending = null;
+
+        }
+
+      } catch (err) {
+
+        // Keep pending if confirmation fails.
+
+      }
+
+
+    } else if (
+
+      /round closed|game closed|too late/i.test(
+
+        e.message || ''
+
+      )
+
+    ) {
+
+
+      // Respect the server-side deadline.
 
       pending = null;
 
       viewKey = '';
 
+      syncMine();
 
-    } else if (/round closed/i.test(e.message)) {
-
-
-      // Game already closed.
-
-      pending = null;
-
-      viewKey = '';
+      render();
 
 
-    } else {
+      alert(
 
+        'The game closed before your answer could be saved.'
 
-      // Retry if the connection failed.
+      );
 
-      console.error('Submission error:', e);
 
     }
 
 
-  } finally {
+    // Other network errors retain pending
 
+    // so the submission can retry.
+
+
+  } finally {
 
     submitting = false;
 
@@ -1947,103 +2637,136 @@ async function trySubmit() {
 
 async function tick() {
 
-  try {
 
-    if (loggedIn) {
-
-
-      const currentStudent = me;
+  if (active && me && !loginBusy) {
 
 
-      const nextState = await API.state();
+    const version = accountVersion;
+
+    const student = me;
 
 
-      const nextAnswers = await API.mine(
-
-        currentStudent
-
-      );
+    try {
 
 
-      if (loggedIn && me === currentStudent) {
+      const currentState = await API.state();
 
 
-        st = nextState;
+      const savedAnswers = await API.mine(student);
 
 
-        allMine = nextAnswers;
+      // Ignore responses belonging to an old login.
+
+      if (
+
+        version !== accountVersion ||
+
+        !active ||
+
+        student !== me
+
+      ) {
+
+        return;
+
+      }
 
 
-        mine = {};
+      st = currentState;
 
 
-        allMine.forEach(a => {
+      // Avoid overwriting a submission in progress.
+
+      if (!submitting) {
+
+        allMine = savedAnswers || [];
+
+      }
 
 
-          if (
-
-            Number(a.game) === Number(st.game)
-
-          ) {
-
-            mine[a.round] = a;
-
-          }
-
-        });
+      syncMine();
 
 
-        if (
+      // Clear pending if the database confirms it.
 
-          pending &&
+      if (pending && !submitting) {
 
-          allMine.some(a =>
 
-            Number(a.game) === Number(pending.game) &&
+        const exists = allMine.some(a =>
 
-            Number(a.round) === Number(pending.round)
+          String(a.student) === String(me) &&
 
-          )
+          Number(a.game) === pending.game &&
 
-        ) {
+          Number(a.round) === pending.round
+
+        );
+
+
+        if (exists) {
 
           pending = null;
 
         }
 
+      }
 
-        if (pending) await trySubmit();
 
+      if (pending && !submitting) {
 
-        render();
+        await trySubmit();
 
       }
+
+
+      render();
+
+
+    } catch (e) {
+
+
+      // Keep the current page when offline.
+
+      console.error('Connection problem:', e);
+
+
+    } finally {
+
+
+      setTimeout(tick, 3000);
+
 
     }
 
 
-  } catch (e) {
+  } else {
 
 
-    console.error('Connection error:', e);
+    setTimeout(tick, 3000);
+
 
   }
-
-
-  setTimeout(tick, 3000);
 
 }
 
 
 // =========================================
-// TIMER UPDATE
+// TIMER REFRESH
 // =========================================
 
-setInterval(render, 500);
+setInterval(() => {
+
+  if (active) {
+
+    render();
+
+  }
+
+}, 500);
 
 
 // =========================================
-// START APPLICATION
+// APPLICATION INITIALIZATION
 // =========================================
 
 if (!ready) {
@@ -2052,42 +2775,51 @@ if (!ready) {
   fatal();
 
 
-} else if (
-
-  /^[0-9]{9}$/.test(me) &&
-
-  studentName.length >= 2 &&
-
-  code
-
-) {
-
-
-  loggedIn = true;
-
-  started = true;
-
-  app.innerHTML = `
-
-    <h1>🎄 Probability Studio</h1>
-
-    <div class="card">
-      Loading your game…
-    </div>
-
-  `;
-
-  tick();
-
-
 } else {
 
 
-  loginView();
+  if (
+
+    /^[0-9]{9}$/.test(me) &&
+
+    studentName &&
+
+    code
+
+  ) {
+
+
+    active = true;
+
+
+    app.innerHTML = `
+
+      <div class="card">
+
+        <h2>Connecting to the game…</h2>
+
+        <p>Please keep this page open.</p>
+
+      </div>
+
+    `;
+
+
+  } else {
+
+
+    loginView();
+
+
+  }
+
+
+  tick();
 
 }
 
 </script>
 
 </body>
+
 </html>

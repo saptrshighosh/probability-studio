@@ -1,9 +1,16 @@
 // Day 2 (Dec 4): New Year Celebration
 // Normal, Poisson, Geometric and Exponential distributions.
 //
-// Same questions for all students.
+// Same questions for everyone.
 // Academic marks: 50 total.
-// Detailed solutions displayed after each game closes.
+//
+// Starting balance: H$1,000,000.
+// Correct answers: no deduction.
+// Incorrect Q1: H$1,000 deduction.
+// Incorrect Q2: H$500 deduction.
+// Incorrect Q3: H$500 deduction.
+// Distribution matching: H$1,000 deduction.
+// Incorrect final decision: H$500 deduction.
 
 (function (root) {
 
@@ -13,37 +20,49 @@
   // MULTIPLE-CHOICE HELPER
   // =========================================
 
-  function mcq(label, answers, correctIndex, format, extra) {
+  function mcq(
+    label,
+    answers,
+    correctIndex,
+    format,
+    extra
+  ) {
 
     const choices = answers.map((value, i) => ({
       id: String.fromCharCode(65 + i),
       label: format(value),
-      value: typeof value === 'number' ? value : i + 1,
+      value: typeof value === 'number'
+        ? value
+        : i + 1,
       correct: i === correctIndex
     }));
 
     const correct = choices[correctIndex];
 
     return Object.assign({
+
       label,
+
       type: 'multiple-choice',
+
       answer: correct.value,
+
       choices,
+
       correctChoice: correct.id,
+
       tol: 0,
 
-      // Default academic marks and money deduction.
       points: 5,
+
       penalty: 500
 
     }, extra || {});
-
   }
 
   const probability = v => v.toFixed(4);
   const percentage = v => v.toFixed(1) + '%';
   const money = v => '$' + v.toFixed(2);
-
 
   // =========================================
   // DAY 2: NEW YEAR CELEBRATION
@@ -55,16 +74,19 @@
 
     intro:
       'Get ready for three exciting New Year challenges! ' +
-      'Use your probability knowledge to make smart financial ' +
-      'decisions, earn Holiday Dollars and protect your balance.',
+      'You start with H$1,000,000. ' +
+      'Use your probability knowledge to protect your balance. ' +
+      'Correct answers maintain your balance. ' +
+      'Incorrect and unanswered questions result in deductions.',
 
     rounds: [
 
-      // =========================================
+      // =====================================
       // GAME 1: COUNTDOWN TO MIDNIGHT
-      // NORMAL DISTRIBUTION
-      // TOTAL: 17 ACADEMIC MARKS
-      // =========================================
+      // Normal distribution
+      // Academic marks: 17
+      // Maximum deduction: H$2,500
+      // =====================================
 
       function (rnd) {
 
@@ -93,7 +115,6 @@
 
         const expectedReward =
           reward * arrivalProbability;
-
 
         return {
 
@@ -129,14 +150,11 @@
 
           ],
 
-          // No hints before the game closes.
-
           hint: '',
 
-
-          // =========================================
-          // GAME 1: DETAILED SOLUTIONS
-          // =========================================
+          // =================================
+          // DETAILED SOLUTIONS
+          // =================================
 
           postSubmissionHint:
 
@@ -147,15 +165,11 @@
             'is 30 minutes. ' +
 
             'Step 2: Convert the arrival times to z-scores. ' +
-
             'For 8:30 PM: z = −30 / 30 = −1. ' +
-
             'For 9:30 PM: z = 30 / 30 = 1. ' +
 
             'Step 3: Find the probability between these z-scores. ' +
-
             'P(−1 ≤ Z ≤ 1) = Φ(1) − Φ(−1). ' +
-
             'Using unrounded normal probabilities, ' +
             'P(−1 ≤ Z ≤ 1) ≈ 0.6827. ' +
 
@@ -163,28 +177,23 @@
             'which rounds to 68.3%. ' +
 
             'Correct answer: C — 68.3%. ' +
-
+            'Incorrect or unanswered: H$1,000 deduction. ' +
 
             'QUESTION 2 — NEW YEAR SPENDING. ' +
 
             'Step 1: Use the standard normal transformation. ' +
-
             'z = (X − μ) / σ. ' +
 
             'Step 2: Substitute the given values. ' +
-
             'z = (75 − 60) / 15 = 1. ' +
 
             'Step 3: Find the upper-tail probability. ' +
-
             'P(X > 75) = P(Z > 1). ' +
-
             'P(Z > 1) = 1 − Φ(1). ' +
-
             'P(Z > 1) = 1 − 0.8413 = 0.1587. ' +
 
             'Correct answer: A — 0.1587. ' +
-
+            'Incorrect or unanswered: H$500 deduction. ' +
 
             'QUESTION 3 — FIND THE CUTOFF. ' +
 
@@ -194,22 +203,18 @@
             'Step 2: The corresponding z-score is 1.96. ' +
 
             'Step 3: Rearrange the z-score formula. ' +
-
             'X = μ + zσ. ' +
-
             'X = 4 + (1.96 × 0.5). ' +
-
             'X = ' + cutoff.toFixed(2) + ' hours. ' +
 
             'The closest answer is 5.0 hours. ' +
 
             'Correct answer: C — 5.0 hours. ' +
-
+            'Incorrect or unanswered: H$500 deduction. ' +
 
             'QUESTION 4 — FINAL FINANCIAL DECISION. ' +
 
             'Expected reward = Reward × Probability of success. ' +
-
             'Expected reward = $40 × ' +
             arrivalProbability.toFixed(4) + '. ' +
 
@@ -222,21 +227,17 @@
             ' is greater than $20.00, the conditional ' +
             'arrival-time reward has the higher expected value. ' +
 
-            'Financial loss from choosing the guaranteed reward ' +
-            'is approximately H$' +
-            Math.round(
-              (expectedReward - guaranteed) * 1000
-            ).toLocaleString('en-US') + '.',
+            'Incorrect or unanswered decision: H$500 deduction. ' +
+            'Correct answers maintain your balance.',
 
-
-          // =========================================
+          // =================================
           // ACADEMIC QUESTIONS
-          // =========================================
+          // =================================
 
           asks: [
 
             // Q1: 5 marks
-            // Correct answer: C
+            // Incorrect: H$1,000
 
             mcq(
 
@@ -252,13 +253,15 @@
 
               percentage,
 
-              { points: 5 }
+              {
+                points: 5,
+                penalty: 1000
+              }
 
             ),
 
-
             // Q2: 5 marks
-            // Correct answer: A
+            // Incorrect: H$500
 
             mcq(
 
@@ -279,13 +282,15 @@
 
               probability,
 
-              { points: 5 }
+              {
+                points: 5,
+                penalty: 500
+              }
 
             ),
 
-
             // Q3: 5 marks
-            // Correct answer: C
+            // Incorrect: H$500
 
             mcq(
 
@@ -301,17 +306,20 @@
 
               v => v.toFixed(1) + ' hours',
 
-              { points: 5 }
+              {
+                points: 5,
+                penalty: 500
+              }
 
             )
 
           ],
 
-
-          // =========================================
-          // Q4: FINAL FINANCIAL DECISION
-          // 2 ACADEMIC MARKS
-          // =========================================
+          // =================================
+          // FINAL DECISION
+          // Academic marks: 2
+          // Incorrect: H$500
+          // =================================
 
           decision: {
 
@@ -355,24 +363,26 @@
           },
 
           p: {
+
             arrivalMean,
             arrivalSD,
             spendingMean,
             spendingSD,
             durationMean,
             durationSD
+
           }
 
         };
 
       },
 
-
-      // =========================================
+      // =====================================
       // GAME 2: MIDNIGHT MADNESS
-      // POISSON AND GEOMETRIC DISTRIBUTIONS
-      // TOTAL: 17 ACADEMIC MARKS
-      // =========================================
+      // Poisson and Geometric distributions
+      // Academic marks: 17
+      // Maximum deduction: H$2,500
+      // =====================================
 
       function (rnd) {
 
@@ -397,10 +407,10 @@
         const expectedReward =
           prizeReward * fourthBalloon;
 
-
         return {
 
-          lesson: 'Poisson and Geometric distributions',
+          lesson:
+            'Poisson and Geometric distributions',
 
           title: 'Midnight Madness',
 
@@ -434,17 +444,15 @@
 
           hint: '',
 
-
-          // =========================================
-          // GAME 2: DETAILED SOLUTIONS
-          // =========================================
+          // =================================
+          // DETAILED SOLUTIONS
+          // =================================
 
           postSubmissionHint:
 
             'QUESTION 1 — FIREWORKS IN THE SKY. ' +
 
             'Step 1: Identify the probability distribution. ' +
-
             'The Poisson distribution models the number ' +
             'of events occurring within a fixed interval. ' +
 
@@ -452,27 +460,21 @@
             'P(X = k) = e^(−λ) × λ^k / k!. ' +
 
             'Step 2: Identify the parameters. ' +
-
             'Here, λ = 4 and k = 2. ' +
 
             'Step 3: Substitute into the formula. ' +
-
             'P(X = 2) = e^(−4) × 4² / 2!. ' +
-
             'P(X = 2) = 0.0183156 × 16 / 2. ' +
-
-            'P(X = 2) = ' +
-            exactlyTwo.toFixed(4) + '. ' +
+            'P(X = 2) = ' + exactlyTwo.toFixed(4) + '. ' +
 
             'Correct answer: B — 0.1465. ' +
-
+            'Incorrect or unanswered: H$1,000 deduction. ' +
 
             'QUESTION 2 — A QUIET MINUTE. ' +
 
             'Step 1: No fireworks means k = 0. ' +
 
             'Step 2: Apply the Poisson formula. ' +
-
             'P(X = 0) = e^(−4) × 4⁰ / 0!. ' +
 
             'Since 4⁰ = 1 and 0! = 1, ' +
@@ -482,38 +484,33 @@
             zeroFireworks.toFixed(4) + '. ' +
 
             'Correct answer: A — 0.0183. ' +
-
+            'Incorrect or unanswered: H$500 deduction. ' +
 
             'QUESTION 3 — FIND THE GOLD BALLOON. ' +
 
             'Step 1: Identify the geometric distribution. ' +
-
             'The geometric distribution models the number ' +
             'of independent trials until the first success. ' +
 
             'P(X = k) = (1 − p)^(k − 1) × p. ' +
 
             'Step 2: Identify the probability of success. ' +
-
             'p = 0.20 and 1 − p = 0.80. ' +
 
             'Step 3: The first three balloons must contain ' +
             'no prize, and the fourth must contain a prize. ' +
 
             'P(X = 4) = (0.8)³ × 0.2. ' +
-
             'P(X = 4) = 0.512 × 0.2. ' +
-
             'P(X = 4) = ' +
             fourthBalloon.toFixed(4) + '. ' +
 
             'Correct answer: B — 0.1024. ' +
-
+            'Incorrect or unanswered: H$500 deduction. ' +
 
             'QUESTION 4 — FINAL FINANCIAL DECISION. ' +
 
             'Expected reward = $100 × 0.1024. ' +
-
             'Expected reward = ' +
             money(expectedReward) + '. ' +
 
@@ -523,18 +520,17 @@
             'conditional balloon reward is the better ' +
             'financial choice in terms of expected value. ' +
 
-            'Financial loss from choosing the guaranteed ' +
-            'reward = H$5,240.',
+            'Incorrect or unanswered decision: H$500 deduction. ' +
+            'Correct answers maintain your balance.',
 
-
-          // =========================================
+          // =================================
           // ACADEMIC QUESTIONS
-          // =========================================
+          // =================================
 
           asks: [
 
             // Q1: 5 marks
-            // Correct answer: B
+            // Incorrect: H$1,000
 
             mcq(
 
@@ -555,13 +551,15 @@
 
               probability,
 
-              { points: 5 }
+              {
+                points: 5,
+                penalty: 1000
+              }
 
             ),
 
-
             // Q2: 5 marks
-            // Correct answer: A
+            // Incorrect: H$500
 
             mcq(
 
@@ -581,13 +579,15 @@
 
               probability,
 
-              { points: 5 }
+              {
+                points: 5,
+                penalty: 500
+              }
 
             ),
 
-
             // Q3: 5 marks
-            // Correct answer: B
+            // Incorrect: H$500
 
             mcq(
 
@@ -608,17 +608,20 @@
 
               probability,
 
-              { points: 5 }
+              {
+                points: 5,
+                penalty: 500
+              }
 
             )
 
           ],
 
-
-          // =========================================
-          // Q4: FINAL FINANCIAL DECISION
-          // 2 ACADEMIC MARKS
-          // =========================================
+          // =================================
+          // FINAL DECISION
+          // Academic marks: 2
+          // Incorrect: H$500
+          // =================================
 
           decision: {
 
@@ -662,20 +665,22 @@
           },
 
           p: {
+
             lambda,
             prizeProbability
+
           }
 
         };
 
       },
 
-
-      // =========================================
+      // =====================================
       // GAME 3: HAPPY NEW YEAR!
-      // EXPONENTIAL AND DISTRIBUTION MATCHING
-      // TOTAL: 16 ACADEMIC MARKS
-      // =========================================
+      // Exponential and distribution matching
+      // Academic marks: 16
+      // Maximum deduction: H$3,000
+      // =====================================
 
       function (rnd) {
 
@@ -693,7 +698,6 @@
 
         const expectedReward =
           reward * withinThirty;
-
 
         return {
 
@@ -741,17 +745,15 @@
 
           hint: '',
 
-
-          // =========================================
-          // GAME 3: DETAILED SOLUTIONS
-          // =========================================
+          // =================================
+          // DETAILED SOLUTIONS
+          // =================================
 
           postSubmissionHint:
 
             'QUESTION 1 — WAITING FOR A NEW YEAR TEXT. ' +
 
             'Step 1: Identify the exponential distribution. ' +
-
             'The exponential distribution models waiting ' +
             'times between events in a Poisson process. ' +
 
@@ -759,76 +761,62 @@
             'P(T > t) = e^(−λt). ' +
 
             'Step 2: Identify the parameters. ' +
-
             'The arrival rate is λ = 2 messages per minute ' +
             'and the waiting time is t = 1 minute. ' +
 
             'Step 3: Substitute into the formula. ' +
-
             'P(T > 1) = e^(−2 × 1). ' +
-
             'P(T > 1) = e^(−2). ' +
-
             'P(T > 1) = ' +
             moreThanOne.toFixed(4) + '. ' +
 
             'Correct answer: A — 0.1353. ' +
-
+            'Incorrect or unanswered: H$1,000 deduction. ' +
 
             'QUESTION 2 — BEAT THE CLOCK. ' +
 
             'Step 1: Convert seconds into minutes. ' +
-
             '30 / 60 = 0.5 minute. ' +
 
             'Step 2: Apply the cumulative distribution formula. ' +
-
             'P(T ≤ t) = 1 − e^(−λt). ' +
 
             'Step 3: Substitute the given values. ' +
-
             'P(T ≤ 0.5) = 1 − e^(−2 × 0.5). ' +
-
             'P(T ≤ 0.5) = 1 − e^(−1). ' +
-
             'P(T ≤ 0.5) = 1 − 0.3679. ' +
-
             'P(T ≤ 0.5) = ' +
             withinThirty.toFixed(4) + '. ' +
 
             'Correct answer: C — 0.6321. ' +
-
+            'Incorrect or unanswered: H$500 deduction. ' +
 
             'QUESTION 3 — WHICH DISTRIBUTION? ' +
 
             'Scenario A: Poisson distribution. ' +
-
             'The Poisson distribution counts the number ' +
             'of events occurring in a fixed time interval. ' +
 
             'Scenario B: Geometric distribution. ' +
-
             'The geometric distribution counts the number ' +
             'of independent trials until the first success. ' +
 
             'Scenario C: Exponential distribution. ' +
-
             'The exponential distribution models waiting ' +
             'time until the next event in a Poisson process. ' +
 
             'Scenario D: Normal distribution. ' +
-
             'The scenario assumes that spending follows ' +
             'a continuous normal probability model. ' +
 
             'Correct answer: B — A: Poisson, B: Geometric, ' +
             'C: Exponential, D: Normal. ' +
 
+            'Incorrect or unanswered: H$1,000 deduction. ' +
 
             'QUESTION 4 — FINAL FINANCIAL DECISION. ' +
 
             'Expected reward = $30 × P(T ≤ 0.5). ' +
-
             'Expected reward = $30 × ' +
             withinThirty.toFixed(4) + '. ' +
 
@@ -841,21 +829,17 @@
             ' is greater than $10.00, the conditional ' +
             'message reward has the higher expected value. ' +
 
-            'Financial loss from choosing the guaranteed ' +
-            'reward is approximately H$' +
-            Math.round(
-              (expectedReward - guaranteed) * 1000
-            ).toLocaleString('en-US') + '.',
+            'Incorrect or unanswered decision: H$500 deduction. ' +
+            'Correct answers maintain your balance.',
 
-
-          // =========================================
+          // =================================
           // ACADEMIC QUESTIONS
-          // =========================================
+          // =================================
 
           asks: [
 
             // Q1: 5 marks
-            // Correct answer: A
+            // Incorrect: H$1,000
 
             mcq(
 
@@ -877,13 +861,15 @@
 
               probability,
 
-              { points: 5 }
+              {
+                points: 5,
+                penalty: 1000
+              }
 
             ),
 
-
             // Q2: 5 marks
-            // Correct answer: C
+            // Incorrect: H$500
 
             mcq(
 
@@ -902,14 +888,15 @@
 
               probability,
 
-              { points: 5 }
+              {
+                points: 5,
+                penalty: 500
+              }
 
             ),
 
-
-            // Q3: 5 academic marks
-            // Correct answer: B
-            // Wrong answer deduction: H$1,000
+            // Q3: 5 marks
+            // Incorrect: H$1,000
 
             mcq(
 
@@ -947,11 +934,11 @@
 
           ],
 
-
-          // =========================================
-          // Q4: FINAL FINANCIAL DECISION
-          // 1 ACADEMIC MARK
-          // =========================================
+          // =================================
+          // FINAL DECISION
+          // Academic marks: 1
+          // Incorrect: H$500
+          // =================================
 
           decision: {
 
@@ -995,7 +982,9 @@
           },
 
           p: {
+
             lambda
+
           }
 
         };
@@ -1006,4 +995,8 @@
 
   };
 
-})(typeof globalThis !== 'undefined' ? globalThis : window);
+})(
+  typeof globalThis !== 'undefined'
+    ? globalThis
+    : window
+);

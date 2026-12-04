@@ -1,16 +1,22 @@
-// Shared engine: seeded randomness + scoring. No dependencies.
-// Same file runs in the browser (student + projector pages)
-// and in Node (tests).
+// Probability Studio shared engine.
+// Seeded randomness, probability functions and scoring.
 
 (function (root) {
+
   const GAMES = root.GAMES || (root.GAMES = {});
 
-  const START = 1000000; // every day starts at H$1,000,000
-  const SCALE = 1000;    // H$1,000 = $1 of story money
-  const BONUS = 5;       // $ per correct academic answer
-  const MIN_GAP = 2;     // best option must beat the other by at least $2
+  const START = 1000000;
+  const SCALE = 1000;
+  const BONUS = 5;
+  const MIN_GAP = 2;
 
-  function hash(s) { // FNV-1a
+  const DAY2_DECISION_PENALTY = 500;
+
+  // =========================================
+  // RANDOM NUMBER FUNCTIONS
+  // =========================================
+
+  function hash(s) {
     let h = 2166136261;
 
     for (let i = 0; i < s.length; i++) {
@@ -21,22 +27,33 @@
     return h >>> 0;
   }
 
-  function rng(seed) { // mulberry32
+  function rng(seed) {
     let a = seed >>> 0;
 
     return function () {
       a = (a + 0x6D2B79F5) | 0;
 
-      let t = Math.imul(a ^ (a >>> 15), 1 | a);
+      let t = Math.imul(
+        a ^ (a >>> 15),
+        1 | a
+      );
 
-      t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t;
+      t = (
+        t + Math.imul(t ^ (t >>> 7), 61 | t)
+      ) ^ t;
 
-      return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
+      return (
+        (t ^ (t >>> 14)) >>> 0
+      ) / 4294967296;
     };
   }
 
   const pick = (r, arr) =>
     arr[Math.floor(r() * arr.length)];
+
+  // =========================================
+  // PROBABILITY FUNCTIONS
+  // =========================================
 
   function comb(n, k) {
     if (k < 0 || k > n) return 0;
@@ -51,7 +68,7 @@
   }
 
   const fact = n =>
-    (n < 2 ? 1 : n * fact(n - 1));
+    n < 2 ? 1 : n * fact(n - 1);
 
   const binom = (n, k, p) =>
     comb(n, k) *
@@ -64,12 +81,12 @@
     fact(k);
 
   function Phi(x) {
-    // standard normal CDF
-    // Abramowitz & Stegun 26.2.17, error < 1e-7
+    const t = 1 / (
+      1 + 0.2316419 * Math.abs(x)
+    );
 
-    const t = 1 / (1 + 0.2316419 * Math.abs(x));
-
-    const d = 0.3989423 * Math.exp(-x * x / 2);
+    const d =
+      0.3989423 * Math.exp(-x * x / 2);
 
     const p = d * t * (
       0.3193815 +
@@ -88,20 +105,20 @@
     return x > 0 ? 1 - p : p;
   }
 
-
-  // Round r (1-based) of a game, with numbers
-  // fixed by (student, game, round).
+  // =========================================
+  // BUILD GAME
+  // =========================================
 
   function build(game, student, r) {
+
     const rnd = rng(
       hash(student + '|' + game + '|' + r)
     );
 
     let R;
 
-    // Redraw until the best option clearly wins (>= $2).
-
     for (let i = 0; i < 50; i++) {
+
       R = GAMES[game].rounds[r - 1](rnd);
 
       const v = Object.values(R.values)
@@ -111,13 +128,14 @@
     }
 
     R.round = r;
+    R.game = Number(game);
 
     return R;
   }
 
-
-  // Money outcome of one round, relative to
-  // the best option, plus bonuses and deductions.
+  // =========================================
+  // ROUND SCORING
+  // =========================================
 
   function result(R, ans) {
 
@@ -125,7 +143,7 @@
 
     const best = ids.reduce(
       (a, b) =>
-        (R.values[b] > R.values[a] ? b : a)
+        R.values[b] > R.values[a] ? b : a
     );
 
     const worst = Math.min(
@@ -134,74 +152,87 @@
 
     const bestV = R.values[best];
 
+    const day2 = Number(R.game) === 2;
 
-    // OLD CODE:
-    // if (!ans) return {
-    //   answered: false, best,
-    //   delta: worst - bestV,
-    //   bonus: 0, right: []
-    // };
+    const deductionOnly =
+      day2 || Number(R.game) === 3;
 
+    // Preserve previous missed-round behavior
+    // for Day 1 and Day 3.
 
-    // NEW CHANGE:
-    // Retain original missed-round scoring.
-    // Include additional result fields.
+    if (!ans && !day2) {
+      return {
+        answered: false,
+        best,
+        delta: worst - bestV,
+        decisionDelta: worst - bestV,
+        bonus: 0,
+        penaltyH: 0,
+        right: [],
+        decisionRight: null,
+        decisionPoints: 0
+      };
+    }
 
-    if (!ans) return {
-      answered: false,
-      best,
-      delta: worst - bestV,
-      decisionDelta: worst - bestV,
-      bonus: 0,
-      penaltyH: 0,
-      right: [],
-      decisionRight: null,
-      decisionPoints: 0
-    };
+    // =====================================
+    // FINANCIAL DECISION
+    // =====================================
 
+    const validChoice =
+      !!ans && ids.includes(ans.choice);
 
-    const v = R.values[ans.choice];
+    const v = validChoice
+      ? R.values[ans.choice]
+      : worst;
 
-    const delta =
-      (v === undefined ? worst : v) - bestV;
+    // Day 2:
+    // Correct decision = no deduction.
+    // Wrong or blank decision = H$500 deduction.
+
+    const delta = day2
+      ? (
+          validChoice && ans.choice === best
+            ? 0
+            : -DAY2_DECISION_PENALTY / SCALE
+        )
+      : v - bestV;
 
     let bonus = 0;
-
-
-    // NEW CHANGE:
-    // Track penalties in holiday game dollars.
-
     let penaltyH = 0;
 
+    // =====================================
+    // ACADEMIC QUESTION SCORING
+    // =====================================
 
     const right = R.asks.map((a, i) => {
 
-      const x = ans.nums ? ans.nums[i] : null;
-
-      // Original numerical grading is retained.
-      // Multiple-choice answers also use numeric values.
+      const x =
+        ans && Array.isArray(ans.nums)
+          ? ans.nums[i]
+          : null;
 
       const ok =
         typeof x === 'number' &&
+        Number.isFinite(x) &&
         Math.abs(x - a.answer) <= a.tol;
-
-
-      // OLD CODE:
-      // if (ok) bonus += BONUS;
-
-
-      // NEW CHANGE:
-      // Correct answer earns the original bonus.
-      // Wrong MCQ answer receives a deduction.
 
       if (ok) {
 
-        bonus += BONUS;
+        // Day 1 retains its original bonus.
+        // Day 2 and Day 3 do not earn bonuses.
 
-      } else if (a.type === 'multiple-choice') {
+        if (!deductionOnly) {
+          bonus += BONUS;
+        }
 
-        // Distribution question: H$1,000.
-        // Other MCQ questions: H$500.
+      } else if (
+        deductionOnly ||
+        a.type === 'multiple-choice'
+      ) {
+
+        // Deduction comes from the day file.
+        // Default deduction = H$500.
+        // Missing answers are incorrect.
 
         penaltyH += a.penalty !== undefined
           ? a.penalty
@@ -211,20 +242,21 @@
       return ok;
     });
 
-
-    // NEW CHANGE:
-    // Record final-decision correctness or participation.
+    // =====================================
+    // ACADEMIC MARKS FOR FINAL DECISION
+    // =====================================
 
     let decisionRight = null;
     let decisionPoints = 0;
 
-    const validChoice = ids.includes(ans.choice);
-
     if (R.decision && validChoice) {
 
-      if (R.decision.grading === 'participation') {
+      if (
+        R.decision.grading === 'participation'
+      ) {
 
-        decisionPoints = R.decision.points || 1;
+        decisionPoints =
+          R.decision.points || 1;
 
       } else if (
         R.decision.grading === 'correctness'
@@ -238,44 +270,22 @@
       }
     }
 
-
-    // OLD CODE:
-    // return {
-    //   answered: true, best, delta, bonus, right
-    // };
-
-
-    // NEW CHANGE:
-    // Convert holiday-dollar penalties into story dollars.
-    // Keep financial decision losses separate for display.
-
     return {
-
-      answered: true,
-
+      answered: !!ans,
       best,
-
       delta: delta - penaltyH / SCALE,
-
       decisionDelta: delta,
-
       bonus,
-
       penaltyH,
-
       right,
-
       decisionRight,
-
       decisionPoints
-
     };
   }
 
-
-  // Net dollars from rounds 1..upTo of one game.
-  // rows = this student's answers (any game).
-  // A missed round counts as the worst option.
+  // =========================================
+  // CALCULATE COMPLETED ROUNDS
+  // =========================================
 
   function gameSum(game, student, rows, upTo) {
 
@@ -305,23 +315,22 @@
     return sum;
   }
 
-
-  // Balance inside a single game,
-  // starting from H$1,000,000.
+  // =========================================
+  // DAILY BALANCE
+  // =========================================
 
   function balance(game, student, rows, upTo) {
 
     return Math.round(
       START +
-      SCALE * gameSum(game, student, rows, upTo)
+      SCALE * gameSum(
+        game,
+        student,
+        rows,
+        upTo
+      )
     );
   }
-
-
-  // Running balance for one class day.
-  // Engine "game" = a day.
-  // Engine "round" = one of its 3 games.
-  // Each day starts fresh at H$1,000,000.
 
   function cumulative(student, rows, game, upTo) {
 
@@ -333,6 +342,9 @@
     );
   }
 
+  // =========================================
+  // EXPORT ENGINE
+  // =========================================
 
   const Engine = {
     START,
@@ -358,4 +370,8 @@
     module.exports = Engine;
   }
 
-})(typeof globalThis !== 'undefined' ? globalThis : window);
+})(
+  typeof globalThis !== 'undefined'
+    ? globalThis
+    : window
+);
